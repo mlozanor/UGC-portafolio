@@ -86,6 +86,17 @@ describe("Portfolio rules", () => {
     expect([...document.querySelectorAll("#socials a.social")].map((a) => a.getAttribute("href")).sort()).toEqual([...socials].sort());
   });
 
+  it("lists the ambassador links, opening in a new tab", () => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("#socials .amb")];
+    expect(links.map((a) => a.getAttribute("href"))).toEqual([
+      "https://medicube-pro.com/invite/3wMywyBJ",
+      "https://community.morphe.com/s/mariana.lozano",
+      "https://community.maccosmetics.com/s/mariana.lozano",
+      "https://ystyle.co/xVzDe",
+    ]);
+    for (const a of links) expect(a.getAttribute("target")).toBe("_blank");
+  });
+
   it("uses Mariana's photos in the hero and about sections", () => {
     const hero = [...document.querySelectorAll(".reel-stack img")].map((img) => img.getAttribute("src"));
     expect(hero).toEqual(["/work/start1.jpeg", "/work/start3.jpeg", "/work/start2.jpeg"]);

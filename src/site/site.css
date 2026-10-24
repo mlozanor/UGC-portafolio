@@ -288,6 +288,16 @@ p{margin:0}
 .social-handle{font:500 .8rem var(--f-mono);color:var(--accent);letter-spacing:.03em}
 .social-blurb{color:var(--muted);font-size:.95rem}
 @media (max-width:720px){.socials{grid-template-columns:1fr}}
+.ambassador{margin-top:44px;display:grid;gap:18px}
+.ambassador-head{display:grid;gap:6px}
+.ambassador-head h3{font-size:1.5rem}
+.ambassador-head p{color:var(--muted);font-size:.95rem;max-width:62ch}
+.amb-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.amb{display:grid;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-decoration:none;transition:transform .2s,border-color .2s}
+.amb:hover{transform:translateY(-2px);border-color:var(--accent)}
+.amb-name{font-family:var(--f-display);font-size:1.2rem;line-height:1.2}
+.amb-label{font:500 .74rem var(--f-mono);color:var(--accent);letter-spacing:.03em}
+@media (max-width:860px){.amb-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* contact */
 .contact{background:var(--ink);color:var(--bg)}
