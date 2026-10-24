@@ -318,6 +318,7 @@ p{margin:0}
 .brief{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:.92rem;color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
 .brief li::before{content:"— ";color:var(--accent-bright)}
 .toast{font:400 .78rem var(--f-mono);color:var(--accent-bright);min-height:1.2em}
+.toast a{text-decoration:underline;text-underline-offset:2px;font-weight:500}
 .contact-side{display:grid;gap:18px;min-width:0}
 .field{display:grid;gap:6px}
 .field label{font:500 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--bg) 65%,var(--ink))}

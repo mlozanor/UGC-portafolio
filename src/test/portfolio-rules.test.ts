@@ -105,6 +105,16 @@ describe("Portfolio rules", () => {
     for (const src of [...hero, "/work/start3.jpeg"]) expect(existsSync(`public${src}`)).toBe(true);
   });
 
+  it("offers Gmail and Outlook drafts when the email button is clicked", () => {
+    document.querySelector<HTMLAnchorElement>("#mailto")?.click();
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("#toast a")];
+    expect(links.map((a) => a.textContent)).toEqual(["Gmail", "Outlook"]);
+    for (const a of links) {
+      expect(a.href).toContain("marilozanoron@gmail.com");
+      expect(a.target).toBe("_blank");
+    }
+  });
+
   it("has a contact form that requires name, email and message", () => {
     const form = document.querySelector<HTMLFormElement>("#contact-form");
     for (const name of ["name", "email", "message"]) {

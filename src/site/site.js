@@ -62,12 +62,25 @@
       // If the service is down or not yet activated, hand the message to the visitor's email app so it isn't lost.
       .catch(function(err){
         if(window.console)console.warn('Contact form not delivered:',(err&&err.message)||err);
-        var mail='mailto:marilozanoron@gmail.com?subject='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent(body.message+'\n\n'+body.name+(body.brand!=='-'?' · '+body.brand:'')+'\n'+body.email);
-        fstatus.textContent="The form couldn't send right now, so I've opened your email app with your message. Just press send.";
-        window.location.href=mail;
+        openMail(fstatus,"The form couldn't send right now, so I've opened your email app with your message. Just press send.",body._subject,body.message+'\n\n'+body.name+(body.brand!=='-'?' · '+body.brand:'')+'\n'+body.email);
       })
       .then(function(){btn.disabled=false});
   });
+  // Email links: mailto only works with a desktop mail app, so also offer Gmail/Outlook web drafts.
+  var TO='marilozanoron@gmail.com';
+  function openMail(el,lead,su,bd){
+    var q=encodeURIComponent;bd=bd||'';
+    window.location.href='mailto:'+TO+'?subject='+q(su)+(bd?'&body='+q(bd):'');
+    el.textContent=lead+' Nothing opened? Write from ';
+    [['Gmail','https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+q(su)+'&body='+q(bd)],
+     ['Outlook','https://outlook.live.com/mail/0/deeplink/compose?to='+TO+'&subject='+q(su)+'&body='+q(bd)]].forEach(function(l,i){
+      var a=document.createElement('a');a.href=l[1];a.target='_blank';a.rel='noopener';a.textContent=l[0];
+      if(i)el.append(' or ');el.append(a);
+    });
+    el.append('.');
+  }
+  var mailto=document.getElementById('mailto');
+  if(mailto)mailto.addEventListener('click',function(e){e.preventDefault();openMail(toast,'Opening your email app...','UGC collaboration')});
   var copy=document.getElementById('copy'),toast=document.getElementById('toast'),addr=document.getElementById('addr');
   function selectAddr(){var r=document.createRange();r.selectNodeContents(addr);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
   copy.addEventListener('click',function(){
