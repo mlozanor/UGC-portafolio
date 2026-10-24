@@ -19,18 +19,19 @@ describe("Portfolio rules", () => {
     expect(base?.querySelector("dd")?.textContent).toBe("United States & Colombia");
   });
 
-  it("offers three collaboration categories without prices or fixed packages", () => {
-    const packages = document.querySelectorAll("#packages .pkg");
-    expect([...packages].map((pkg) => pkg.querySelector("h3")?.textContent)).toEqual([
-      "Gifted Collaborations",
-      "Paid Partnerships",
-      "Long-Term Brand Partnerships",
-    ]);
-    const section = document.querySelector("#packages")?.textContent ?? "";
-    expect(section).not.toMatch(/[$€£]|\b(?:USD|COP|price)\b|Spotlight|Signature|rounds? of revisions/i);
-    const cta = document.querySelector<HTMLAnchorElement>("#packages .collab-cta a");
-    expect(cta?.textContent).toBe("Let's Work Together");
-    expect(document.querySelector(cta?.getAttribute("href") ?? "#missing")).not.toBeNull();
+  it("shows paid and long-term partnerships with USD starting rates", () => {
+    const section = document.querySelector("#packages");
+    const packages = [...(section?.querySelectorAll(".pkg") ?? [])];
+    expect(packages.map((pkg) => pkg.querySelector("h3")?.textContent)).toEqual(["Paid Partnerships", "Long-Term Partnerships"]);
+    expect(packages.map((pkg) => pkg.querySelector(".price b")?.textContent)).toEqual(["$150", "$650"]);
+    for (const pkg of packages) expect(pkg.querySelector(".price")?.textContent).toMatch(/Starting at[\s\S]*USD/i);
+    expect(section?.textContent).not.toMatch(/Spotlight|Signature|unlimited usage|guarantee(?:d)? (?:results|performance)|€|£|\bCOP\b/i);
+    expect(section?.textContent).toMatch(/never unlimited by default/);
+    const ctas = [...(section?.querySelectorAll<HTMLAnchorElement>(".pkg .btn") ?? [])];
+    expect(ctas.map((a) => a.textContent)).toEqual(["Request a Campaign Quote", "Explore a Long-Term Partnership"]);
+    for (const a of ctas) expect(a.getAttribute("href")).toBe("#contact");
+    ctas[1]?.click();
+    expect(document.querySelector<HTMLTextAreaElement>("#cf-message")?.value).toMatch(/long-term partnership/);
   });
 
   it("points every in-page link at a section that exists", () => {

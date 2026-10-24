@@ -81,6 +81,10 @@
   }
   var mailto=document.getElementById('mailto');
   if(mailto)mailto.addEventListener('click',function(e){e.preventDefault();openMail(toast,'Opening your email app...','UGC collaboration')});
+  // Rate buttons start the contact form message with the chosen collaboration type.
+  document.querySelectorAll('[data-topic]').forEach(function(a){a.addEventListener('click',function(){
+    var m=document.getElementById('cf-message');if(m&&!m.value)m.value="Hi Mariana, I'm interested in "+a.dataset.topic+'. ';
+  })});
   var copy=document.getElementById('copy'),toast=document.getElementById('toast'),addr=document.getElementById('addr');
   function selectAddr(){var r=document.createRange();r.selectNodeContents(addr);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
   copy.addEventListener('click',function(){
