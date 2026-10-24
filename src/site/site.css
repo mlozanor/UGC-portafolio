@@ -292,7 +292,8 @@ p{margin:0}
 .ambassador-head{display:grid;gap:6px}
 .ambassador-head h3{font-size:1.5rem}
 .ambassador-head p{color:var(--muted);font-size:.95rem;max-width:62ch}
-.amb-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.amb-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.amb-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .amb{display:grid;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-decoration:none;transition:transform .2s,border-color .2s}
 .amb:hover{transform:translateY(-2px);border-color:var(--accent)}
 .amb-name{font-family:var(--f-display);font-size:1.2rem;line-height:1.2}

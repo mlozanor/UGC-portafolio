@@ -93,6 +93,7 @@ describe("Portfolio rules", () => {
       "https://community.morphe.com/s/mariana.lozano",
       "https://community.maccosmetics.com/s/mariana.lozano",
       "https://ystyle.co/xVzDe",
+      "https://friends.charlottetilbury.com/a/nefaitari",
     ]);
     for (const a of links) expect(a.getAttribute("target")).toBe("_blank");
   });
