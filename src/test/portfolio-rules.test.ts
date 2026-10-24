@@ -26,12 +26,25 @@ describe("Portfolio rules", () => {
     }
   });
 
-  it("places Pokémon unboxings only in the collectibles filter", () => {
-    document.querySelector<HTMLButtonElement>('[data-f="collectibles"]')?.click();
+  it("places Pokémon unboxings only in the Beyond beauty filter", () => {
+    document.querySelector<HTMLButtonElement>('[data-f="beyond"]')?.click();
     const visible = [...document.querySelectorAll<HTMLElement>(".work-card")].filter((card) => !card.hidden);
-    expect(visible).toHaveLength(1);
-    expect(visible[0]?.dataset["c"]).toBe("collectibles");
+    expect(visible).toHaveLength(3);
+    for (const card of visible) expect(card.querySelector(".brand")?.textContent).toBe("Pokémon");
     document.querySelector<HTMLButtonElement>('[data-f="all"]')?.click();
-    expect([...document.querySelectorAll<HTMLElement>(".work-card")].filter((card) => !card.hidden)).toHaveLength(11);
+    expect([...document.querySelectorAll<HTMLElement>(".work-card")].filter((card) => !card.hidden)).toHaveLength(25);
+  });
+
+  it("links every work card to its post in a new tab with a muted looping video", () => {
+    for (const card of document.querySelectorAll(".work-card")) {
+      const link = card.querySelector("a.work-link");
+      expect(link?.getAttribute("href")).toMatch(/^https:\/\/www\.(instagram\.com\/(reel|p)\/[\w-]+\/$|amazon\.com\/shop\/marianalozanox\/)/);
+      expect(link?.getAttribute("target")).toBe("_blank");
+      expect(card.querySelector(".ig-tag")?.textContent).toMatch(/^Watch on (Instagram|Amazon)$/);
+      const video = card.querySelector("video.clip");
+      for (const attr of ["muted", "loop", "playsinline"]) expect(video?.hasAttribute(attr)).toBe(true);
+      expect(video?.getAttribute("preload")).toBe("none");
+      expect(card.querySelector(".obj")).not.toBeNull();
+    }
   });
 });
