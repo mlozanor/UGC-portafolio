@@ -60,7 +60,8 @@
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw j})})
       .then(function(){form.reset();fstatus.textContent='Thanks! Your message was sent. Check your inbox for a confirmation.'})
       // If the service is down or not yet activated, hand the message to the visitor's email app so it isn't lost.
-      .catch(function(){
+      .catch(function(err){
+        if(window.console)console.warn('Contact form not delivered:',(err&&err.message)||err);
         var mail='mailto:marilozanoron@gmail.com?subject='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent(body.message+'\n\n'+body.name+(body.brand!=='-'?' · '+body.brand:'')+'\n'+body.email);
         fstatus.textContent="The form couldn't send right now, so I've opened your email app with your message. Just press send.";
         window.location.href=mail;
