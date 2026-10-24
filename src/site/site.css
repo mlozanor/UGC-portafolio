@@ -226,6 +226,17 @@ p{margin:0}
 .pkg li{display:flex;gap:10px}
 .pkg li::before{content:"";flex:none;width:6px;height:6px;margin-top:.62em;border-radius:50%;background:var(--accent)}
 .pkg .note{font:400 .76rem var(--f-mono);color:var(--muted);letter-spacing:.03em}
+.pkgs .pkg{display:flex;flex-direction:column}
+.pkg > p{color:var(--muted);font-size:.95rem}
+.pkg .best{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);color:var(--ink)}
+.pkg .best b{font-weight:600}
+.pkg.hl > p{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.pkg.hl .best{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 20%,var(--ink))}
+.collab-cta{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:30px 32px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.collab-cta > div{display:grid;gap:8px;flex:1 1 320px}
+.collab-cta h3{font-size:1.7rem}
+.collab-cta p{color:var(--muted);max-width:60ch}
+@media (max-width:520px){.collab-cta{padding:24px 20px}.collab-cta .btn{width:100%;justify-content:center}}
 .pkg.hl .note{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
 .addons{margin-top:22px;color:var(--muted);font-size:.95rem}
 .addons b{color:var(--ink);font-weight:600}

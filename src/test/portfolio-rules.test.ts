@@ -19,11 +19,24 @@ describe("Portfolio rules", () => {
     expect(base?.querySelector("dd")?.textContent).toBe("United States & Colombia");
   });
 
-  it("keeps all three packages without prices", () => {
-    const packages = document.querySelectorAll(".pkg");
-    expect(packages).toHaveLength(3);
-    for (const pkg of packages) {
-      expect(pkg.textContent).not.toMatch(/[$€£]|\b(?:USD|COP|price)\b/i);
+  it("offers three collaboration categories without prices or fixed packages", () => {
+    const packages = document.querySelectorAll("#packages .pkg");
+    expect([...packages].map((pkg) => pkg.querySelector("h3")?.textContent)).toEqual([
+      "Gifted Collaborations",
+      "Paid Partnerships",
+      "Long-Term Brand Partnerships",
+    ]);
+    const section = document.querySelector("#packages")?.textContent ?? "";
+    expect(section).not.toMatch(/[$€£]|\b(?:USD|COP|price)\b|Spotlight|Signature|rounds? of revisions/i);
+    const cta = document.querySelector<HTMLAnchorElement>("#packages .collab-cta a");
+    expect(cta?.textContent).toBe("Let's Work Together");
+    expect(document.querySelector(cta?.getAttribute("href") ?? "#missing")).not.toBeNull();
+  });
+
+  it("points every in-page link at a section that exists", () => {
+    for (const a of document.querySelectorAll('a[href^="#"]')) {
+      const href = a.getAttribute("href") ?? "";
+      expect(document.querySelector(href), href).not.toBeNull();
     }
   });
 
