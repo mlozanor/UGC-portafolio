@@ -56,7 +56,7 @@
       _subject:'UGC collaboration: '+d.get('name'),_template:'table',_captcha:'false',
       _autoresponse:"Hi! Thanks for reaching out. I've received your message and will get back to you soon. - Mariana Lozano"};
     btn.disabled=true;fstatus.textContent='Sending...';
-    fetch('https://formsubmit.co/ajax/marilozanoron@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+    fetch('https://formsubmit.co/ajax/6fd78b5ba4efc47513975304d034e7c6',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw j})})
       .then(function(){form.reset();fstatus.textContent='Thanks! Your message was sent. Check your inbox for a confirmation.'})
       // If the service is down or not yet activated, hand the message to the visitor's email app so it isn't lost.
