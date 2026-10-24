@@ -1,14 +1,14 @@
-# Selected work media
+# Site media
 
-Cards with a `<name>.mp4` here play it muted, on a loop, while on screen, with `<name>.jpg` as the
-cover while it loads. The clips are 12-second silent previews of the Instagram posts (540×960, H.264).
+- `start1.jpeg`, `start2.jpeg`, `start3.jpeg`: photos in the hero phone frames (start3 is the middle
+  one, and also appears in About me).
+- `<name>.mp4` + `<name>.jpg`: 12-second silent previews of the Instagram posts in "Selected work"
+  (540×960, H.264), with a cover frame shown while each loads. They play muted, on a loop, only
+  while on screen.
 
-Cards without a clip show Instagram's embed preview instead:
-`skincare-2`, `wig-1`, `pokemon-2`, `pokemon-3` (Instagram blocks off-site playback, likely due to
-licensed music) and `jewelry` (photo post).
+Cards without a clip show Instagram's embed preview instead: `skincare-2` (Instagram blocks
+off-site playback) and `jewelry` (photo post).
 
-Still needed: `wig-2.jpg` and `wig-3.jpg`, covers for the two Amazon wig videos (Amazon pages can't
-be embedded). JPG, 9:16, ~540px wide. Adding `wig-2.mp4` / `wig-3.mp4` makes them play too, but
-the card's HTML also needs a `<video class="clip">` like the other cards.
+Full-length source videos go in `media-originals/` at the project root, which git ignores.
 
 To add or replace a clip, keep it short (~12 s), vertical 9:16, silent, and under ~1 MB.

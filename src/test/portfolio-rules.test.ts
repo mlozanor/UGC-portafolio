@@ -46,7 +46,7 @@ describe("Portfolio rules", () => {
     expect(visible).toHaveLength(3);
     for (const card of visible) expect(card.querySelector(".brand")?.textContent).toBe("Pokémon");
     document.querySelector<HTMLButtonElement>('[data-f="all"]')?.click();
-    expect([...document.querySelectorAll<HTMLElement>(".work-card")].filter((card) => !card.hidden)).toHaveLength(25);
+    expect([...document.querySelectorAll<HTMLElement>(".work-card")].filter((card) => !card.hidden)).toHaveLength(23);
   });
 
   it("links every work card to its post in a new tab with a real preview", () => {
@@ -67,6 +67,38 @@ describe("Portfolio rules", () => {
         expect(card.querySelector(".screen iframe.embed")?.getAttribute("src")).toBe(`${href}embed/`);
       } else expect(card.querySelector(".screen img.poster")).not.toBeNull();
     }
-    expect(document.querySelectorAll(".work-card video.clip").length).toBe(18);
+    expect(document.querySelectorAll(".work-card video.clip").length).toBe(21);
+  });
+
+  it("shows the full name and social links in the top bar and socials section", () => {
+    expect(document.querySelector(".nav .mono")?.textContent).toBe("Mariana Lozano");
+    const socials = [
+      "https://www.tiktok.com/@nefaitari",
+      "https://www.instagram.com/marianalozanox/",
+      "https://a.co/d/0dWYD6FR",
+    ];
+    const navLinks = [...document.querySelectorAll(".nav-social a")];
+    expect(navLinks.map((a) => a.getAttribute("href"))).toEqual(socials);
+    for (const a of navLinks) {
+      expect(a.getAttribute("aria-label")).toBeTruthy();
+      expect(document.querySelector(a.querySelector("use")?.getAttribute("href") ?? "#missing")).not.toBeNull();
+    }
+    expect([...document.querySelectorAll("#socials a.social")].map((a) => a.getAttribute("href")).sort()).toEqual([...socials].sort());
+  });
+
+  it("uses Mariana's photos in the hero and about sections", () => {
+    const hero = [...document.querySelectorAll(".reel-stack img")].map((img) => img.getAttribute("src"));
+    expect(hero).toEqual(["/work/start1.jpeg", "/work/start3.jpeg", "/work/start2.jpeg"]);
+    expect(document.querySelector(".about-photo img")?.getAttribute("src")).toBe("/work/start3.jpeg");
+    for (const src of [...hero, "/work/start3.jpeg"]) expect(existsSync(`public${src}`)).toBe(true);
+  });
+
+  it("has a contact form that requires name, email and message", () => {
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    for (const name of ["name", "email", "message"]) {
+      expect(form?.querySelector(`[name="${name}"]`)?.hasAttribute("required")).toBe(true);
+    }
+    form?.dispatchEvent(new Event("submit", { cancelable: true }));
+    expect(document.querySelector("#form-status")?.textContent).toMatch(/name, a valid email and a message/);
   });
 });

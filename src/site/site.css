@@ -60,7 +60,14 @@ p{margin:0}
 .btn-ghost{background:transparent;color:var(--ink)}
 .btn-ghost:hover{background:var(--surface)}
 .nav .btn{padding:9px 18px}
-@media (max-width:860px){.nav ul{display:none}}
+.mono{white-space:nowrap}
+.nav-end{display:flex;align-items:center;gap:12px}
+.nav-social{display:flex;gap:2px}
+.nav-social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--ink);transition:background .2s,color .2s}
+.nav-social a:hover{background:var(--accent-soft);color:var(--accent)}
+.ico{width:18px;height:18px;display:block}
+@media (max-width:1000px){.nav ul{display:none}}
+@media (max-width:560px){.mono{font-size:1.25rem}.nav .btn-solid{display:none}}
 
 /* hero */
 .hero{padding-block:clamp(48px,7vw,96px) clamp(56px,8vw,110px)}
@@ -180,7 +187,10 @@ p{margin:0}
 .work-card:hover .phone{transform:translateY(-4px)}
 .work-link{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;text-decoration:none;color:inherit;border-radius:26px}
 .work-card .screen{background:#0D1322}
-.screen > .poster,.screen > .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.screen.photo{padding:0;background:var(--ink)}
+.screen.photo::after{display:none}
+.about-photo{width:min(260px,70%);margin-top:36px;transform:rotate(-3deg)}
+.screen > .poster,.screen > .clip,.screen > .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 /* Instagram embed drawn at 400px, scaled by --k and centred by --x so its 9:16 reel (below a 54px header, letterboxed in a 4:5 box) fills the screen */
 .screen > .embed{position:absolute;left:var(--x,-21.111%);top:calc(-54px * var(--k,1));width:400px;height:900px;border:0;background:#0D1322;transform:scale(var(--k,1));transform-origin:0 0;z-index:0;pointer-events:none}
 .clip{opacity:0;transition:opacity .4s}
@@ -250,6 +260,16 @@ p{margin:0}
 @media (max-width:860px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.why{grid-template-columns:1fr}}
 
+/* socials */
+.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.social{display:grid;gap:6px;align-content:start;padding:28px 26px;border:1px solid var(--line);border-radius:22px;background:var(--surface);text-decoration:none;transition:transform .2s,border-color .2s}
+.social:hover{transform:translateY(-2px);border-color:var(--accent)}
+.social .ico{width:30px;height:30px;color:var(--accent);margin-bottom:12px}
+.social-name{font-family:var(--f-display);font-size:1.5rem;line-height:1.1}
+.social-handle{font:500 .8rem var(--f-mono);color:var(--accent);letter-spacing:.03em}
+.social-blurb{color:var(--muted);font-size:.95rem}
+@media (max-width:720px){.socials{grid-template-columns:1fr}}
+
 /* contact */
 .contact{background:var(--ink);color:var(--bg)}
 .contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:start}
@@ -268,6 +288,16 @@ p{margin:0}
 .brief{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:.92rem;color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
 .brief li::before{content:"— ";color:var(--accent-bright)}
 .toast{font:400 .78rem var(--f-mono);color:var(--accent-bright);min-height:1.2em}
+.contact-side{display:grid;gap:18px;min-width:0}
+.field{display:grid;gap:6px}
+.field label{font:500 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.field label span{text-transform:none;letter-spacing:0;opacity:.75}
+.field input,.field textarea{width:100%;font:400 1rem var(--f-body);color:var(--bg);background:color-mix(in srgb,var(--bg) 4%,var(--ink));border:1px solid color-mix(in srgb,var(--bg) 22%,var(--ink));border-radius:12px;padding:12px 14px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:color-mix(in srgb,var(--bg) 45%,var(--ink))}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent-bright);outline-offset:1px}
+.contact-form .btn{justify-self:start}
+.contact-form .btn:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 55%,var(--ink));border-top:1px solid color-mix(in srgb,var(--bg) 14%,var(--ink));font:400 .78rem var(--f-mono);letter-spacing:.04em}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
 @media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}

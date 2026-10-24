@@ -45,6 +45,23 @@
       io.observe(v);
     });
   }
+  // Contact form: FormSubmit emails Mariana and sends the sender an automatic reply.
+  var form=document.getElementById('contact-form'),fstatus=document.getElementById('form-status');
+  if(form)form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();fstatus.textContent='Please add your name, a valid email and a message.';return}
+    if(form.elements._honey.value)return;
+    var d=new FormData(form),btn=form.querySelector('button[type="submit"]');
+    var body={name:d.get('name'),email:d.get('email'),brand:d.get('brand')||'-',message:d.get('message'),
+      _subject:'UGC collaboration: '+d.get('name'),_template:'table',_captcha:'false',
+      _autoresponse:"Hi! Thanks for reaching out. I've received your message and will get back to you soon. - Mariana Lozano"};
+    btn.disabled=true;fstatus.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/marilozanoron@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw j})})
+      .then(function(){form.reset();fstatus.textContent='Thanks! Your message was sent. Check your inbox for a confirmation.'})
+      .catch(function(){fstatus.textContent='Something went wrong. Please email me at marilozanoron@gmail.com.'})
+      .then(function(){btn.disabled=false});
+  });
   var copy=document.getElementById('copy'),toast=document.getElementById('toast'),addr=document.getElementById('addr');
   function selectAddr(){var r=document.createRange();r.selectNodeContents(addr);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
   copy.addEventListener('click',function(){
