@@ -135,6 +135,9 @@ p{margin:0}
 .brand-list li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 18px;font-family:var(--f-display);font-size:clamp(1.05rem,1.8vw,1.35rem);text-align:center;display:grid;place-items:center;min-height:84px;transition:background .2s,color .2s}
 .brand-list li:hover{background:var(--accent-soft);color:var(--accent)}
 .brand-list li.more{font-style:italic;color:var(--muted)}
+.brand-group + .brand-group{margin-top:28px}
+.brand-group h3{font-size:1.25rem;margin-bottom:14px;color:var(--accent)}
+.brand-list li{overflow-wrap:anywhere}
 @media (max-width:860px){.brand-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:520px){.brand-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -164,6 +167,12 @@ p{margin:0}
 .work-filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .work-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .work-card{display:grid;gap:14px;align-content:start;min-width:0}
+.work-card[hidden]{display:none}
+.wig{bottom:30%;width:56%;height:48%;border-radius:48% 48% 12% 12%;background:var(--ink);box-shadow:inset 12px 0 0 var(--muted),inset -12px 0 0 var(--muted)}
+.wig::after{content:"";position:absolute;inset:20% 28% 0;border-radius:45% 45% 0 0;background:var(--pearl)}
+.card-pack{bottom:29%;width:48%;height:43%;border:4px solid var(--accent-bright);border-radius:8px;background:var(--accent);transform:translateX(-50%) rotate(-8deg)}
+.card-pack::before{content:"";position:absolute;left:22%;right:22%;top:30%;aspect-ratio:1;border-radius:50%;border:5px solid var(--on-accent);background:var(--accent-bright)}
+.card-pack::after{content:"";position:absolute;inset:8% 12% auto;height:5%;background:var(--on-accent);box-shadow:0 120px 0 var(--accent-bright)}
 .work-card .meta{display:grid;gap:4px}
 .work-card .brand{font-family:var(--f-display);font-size:1.25rem}
 .work-card .fmt{font:400 .74rem var(--f-mono);color:var(--muted);letter-spacing:.04em}
