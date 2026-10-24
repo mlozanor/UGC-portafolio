@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import content from "../site/content.html?raw";
 import script from "../site/site.js?raw";
@@ -35,16 +36,24 @@ describe("Portfolio rules", () => {
     expect([...document.querySelectorAll<HTMLElement>(".work-card")].filter((card) => !card.hidden)).toHaveLength(25);
   });
 
-  it("links every work card to its post in a new tab with a muted looping video", () => {
+  it("links every work card to its post in a new tab with a real preview", () => {
     for (const card of document.querySelectorAll(".work-card")) {
       const link = card.querySelector("a.work-link");
       expect(link?.getAttribute("href")).toMatch(/^https:\/\/www\.(instagram\.com\/(reel|p)\/[\w-]+\/$|amazon\.com\/shop\/marianalozanox\/)/);
       expect(link?.getAttribute("target")).toBe("_blank");
       expect(card.querySelector(".ig-tag")?.textContent).toMatch(/^Watch on (Instagram|Amazon)$/);
+      expect(card.querySelector(".obj")).toBeNull();
+      const href = link?.getAttribute("href") ?? "";
       const video = card.querySelector("video.clip");
-      for (const attr of ["muted", "loop", "playsinline"]) expect(video?.hasAttribute(attr)).toBe(true);
-      expect(video?.getAttribute("preload")).toBe("none");
-      expect(card.querySelector(".obj")).not.toBeNull();
+      if (video) {
+        for (const attr of ["muted", "loop", "playsinline"]) expect(video.hasAttribute(attr)).toBe(true);
+        expect(video.getAttribute("preload")).toBe("none");
+        expect(existsSync(`public${video.getAttribute("data-src")}`)).toBe(true);
+        expect(existsSync(`public${card.querySelector("img.poster")?.getAttribute("src")}`)).toBe(true);
+      } else if (href.includes("instagram.com")) {
+        expect(card.querySelector(".screen iframe.embed")?.getAttribute("src")).toBe(`${href}embed/`);
+      } else expect(card.querySelector(".screen img.poster")).not.toBeNull();
     }
+    expect(document.querySelectorAll(".work-card video.clip").length).toBe(18);
   });
 });

@@ -7,11 +7,29 @@
     btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.c===f)});
   })});
-  // Media falls back video -> cover -> CSS art; videos load and play only while on screen.
+  // Previews: Instagram embed (or cover file), covered by a local video once it plays. Both load only near the screen.
   document.querySelectorAll('.work-card .poster').forEach(function(img){
     function drop(){img.remove()}
     if(img.complete&&!img.naturalWidth)drop();else img.addEventListener('error',drop);
   });
+  var screens=document.querySelectorAll('.work-card .screen[data-embed]');
+  function fit(s){
+    var w=s.clientWidth,h=s.clientHeight;if(!w)return;
+    var k=Math.max(w*1.42222/400,h/500);
+    s.style.setProperty('--k',k.toFixed(4));s.style.setProperty('--x',((w-400*k)/2).toFixed(1)+'px');
+  }
+  function embed(s){
+    if(s.querySelector('.embed'))return;
+    var f=document.createElement('iframe');
+    f.className='embed';f.src=s.dataset.embed;f.title='';f.tabIndex=-1;f.loading='lazy';
+    f.setAttribute('scrolling','no');f.setAttribute('aria-hidden','true');
+    fit(s);s.insertBefore(f,s.firstChild);
+  }
+  if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(e){fit(e.target)})});screens.forEach(function(s){ro.observe(s)})}
+  if('IntersectionObserver' in window){
+    var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);embed(e.target)}})},{rootMargin:'400px 0px'});
+    screens.forEach(function(s){near.observe(s)});
+  }else screens.forEach(embed);
   var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if('IntersectionObserver' in window&&!still){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
