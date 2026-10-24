@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Preserve the existing raw HTML/CSS/JS portfolio structure for content-only updates; this keeps the imported design and interactions intact.
+- Work category visibility uses the HTML hidden attribute with an explicit CSS display override, so grid styling cannot reveal filtered cards.
