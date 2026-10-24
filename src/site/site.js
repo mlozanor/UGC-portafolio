@@ -59,7 +59,12 @@
     fetch('https://formsubmit.co/ajax/marilozanoron@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw j})})
       .then(function(){form.reset();fstatus.textContent='Thanks! Your message was sent. Check your inbox for a confirmation.'})
-      .catch(function(){fstatus.textContent='Something went wrong. Please email me at marilozanoron@gmail.com.'})
+      // If the service is down or not yet activated, hand the message to the visitor's email app so it isn't lost.
+      .catch(function(){
+        var mail='mailto:marilozanoron@gmail.com?subject='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent(body.message+'\n\n'+body.name+(body.brand!=='-'?' · '+body.brand:'')+'\n'+body.email);
+        fstatus.textContent="The form couldn't send right now, so I've opened your email app with your message. Just press send.";
+        window.location.href=mail;
+      })
       .then(function(){btn.disabled=false});
   });
   var copy=document.getElementById('copy'),toast=document.getElementById('toast'),addr=document.getElementById('addr');
