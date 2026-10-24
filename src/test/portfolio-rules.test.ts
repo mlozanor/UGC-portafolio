@@ -30,7 +30,7 @@ describe("Portfolio rules", () => {
     document.querySelector<HTMLButtonElement>('[data-f="collectibles"]')?.click();
     const visible = [...document.querySelectorAll<HTMLElement>(".work-card")].filter((card) => !card.hidden);
     expect(visible).toHaveLength(1);
-    expect(visible[0]?.dataset.c).toBe("collectibles");
+    expect(visible[0]?.dataset["c"]).toBe("collectibles");
     document.querySelector<HTMLButtonElement>('[data-f="all"]')?.click();
     expect([...document.querySelectorAll<HTMLElement>(".work-card")].filter((card) => !card.hidden)).toHaveLength(11);
   });
