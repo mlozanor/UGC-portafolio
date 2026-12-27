@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import siteCss from "../site/site.css?url";
 import content from "../site/content.html?raw";
 import siteJs from "../site/site.js?raw";
+import sectionsJs from "../site/sections.js?raw";
+import interactiveJs from "../site/interactive.js?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,8 +31,15 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useEffect(() => {
-    // eslint-disable-next-line no-new-func
-    new Function(siteJs)();
+    for (const js of [siteJs, sectionsJs, interactiveJs]) {
+      // An error in one script must not take the whole page down with it.
+      try {
+        // eslint-disable-next-line no-new-func
+        new Function(js)();
+      } catch (error) {
+        console.error(error);
+      }
+    }
   }, []);
   return <div dangerouslySetInnerHTML={{ __html: content }} />;
 }

@@ -3,9 +3,9 @@
   var btns=document.querySelectorAll('.work-filters button');
   var cards=document.querySelectorAll('.work-card');
   btns.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.dataset.f;
+    var f=b.dataset.f,brands=(b.dataset.brand||'').split(',');
     btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.c===f)});
+    cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.c===f||brands.indexOf(c.querySelector('.brand').textContent)>-1)});
   })});
   // Previews: Instagram embed (or cover file), covered by a local video once it plays. Both load only near the screen.
   document.querySelectorAll('.work-card .poster').forEach(function(img){
@@ -58,7 +58,7 @@
     btn.disabled=true;fstatus.textContent='Sending...';
     fetch('https://formsubmit.co/ajax/6fd78b5ba4efc47513975304d034e7c6',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw j})})
-      .then(function(){form.reset();fstatus.textContent='Thanks! Your message was sent. Check your inbox for a confirmation.'})
+      .then(function(){form.reset();form.dispatchEvent(new Event('sent'));fstatus.textContent='Thanks! Your message was sent. Check your inbox for a confirmation.'})
       // If the service is down or not yet activated, hand the message to the visitor's email app so it isn't lost.
       .catch(function(err){
         if(window.console)console.warn('Contact form not delivered:',(err&&err.message)||err);
