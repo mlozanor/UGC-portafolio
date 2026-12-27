@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import siteCss from "../site/site.css?url";
 import content from "../site/content.html?raw";
 import siteJs from "../site/site.js?raw";
+import { startPage } from "../site/page.js";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,15 +13,13 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Mariana Lozano — UGC Creator" },
       { property: "og:description", content: "UGC creator portfolio for beauty and lifestyle brands." },
       { property: "og:type", content: "website" },
+      { name: "theme-color", content: "#070a0a" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap",
-      },
+      { rel: "preload", href: "/fonts/fell-roman.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/fonts/fell-italic.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/fonts/figtree.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: siteCss },
     ],
   }),
@@ -31,6 +30,10 @@ function Index() {
   useEffect(() => {
     // eslint-disable-next-line no-new-func
     new Function(siteJs)();
+    startPage();
+    import("../site/lake.js")
+      .then((lake) => lake.startLake())
+      .catch(() => document.body.classList.add("no3d"));
   }, []);
   return <div dangerouslySetInnerHTML={{ __html: content }} />;
 }
