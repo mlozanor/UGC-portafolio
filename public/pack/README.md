@@ -1,0 +1,1 @@
+Art for the opening card pack. `foil.webp` is a grey light map blended over the pack's colour, and `cosplay.webp` is the avatar with half her hair in velvet red. The other cards are drawn in `src/site/worlds.js` or use stills from `public/work`.

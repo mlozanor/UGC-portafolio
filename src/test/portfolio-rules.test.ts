@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import content from "../site/content.html?raw";
 import script from "../site/site.js?raw";
 import sections from "../site/sections.js?raw";
+import worlds from "../site/worlds.js?raw";
 
 describe("Portfolio rules", () => {
   beforeEach(() => {
@@ -133,8 +134,10 @@ describe("Portfolio rules", () => {
     for (const a of links) expect(a.getAttribute("target")).toBe("_blank");
   });
 
-  it("shows the avatar in the hero and Mariana's photos in the about section", () => {
-    const character = document.querySelector("#top .avatar-still");
+  it("opens with the card pack and keeps the avatar in the cosplay scene", () => {
+    expect(document.querySelector("#top h1")?.textContent).toBe("Mariana Lozano");
+    expect(document.querySelector("#top .avatar-still")).toBeNull();
+    const character = document.querySelector("#cosplay .avatar-still");
     expect(character?.getAttribute("src")).toBe("/avatar/mariana.webp");
     expect(character?.getAttribute("alt")).toMatch(/Mariana/);
     const photos = [...document.querySelectorAll("#about .reel-stack img")].map((img) =>
@@ -195,6 +198,31 @@ describe("Portfolio rules", () => {
       range.value = String(n);
       range.dispatchEvent(new Event("input"));
     };
+
+    it("opens the pack and turns over the rare card", () => {
+      new Function(worlds)();
+      const rare = document.querySelector<HTMLElement>('[data-card="rare"]');
+      document.querySelector<HTMLButtonElement>("#rip-open")?.click();
+      expect(document.querySelector("#top")?.classList.contains("open")).toBe(true);
+      expect(rare?.classList.contains("down")).toBe(true);
+      rare?.querySelector("button")?.click();
+      expect(rare?.classList.contains("down")).toBe(false);
+      for (const id of ["concerts", "raves", "cosplay", "pokemon"]) {
+        document.querySelector<HTMLButtonElement>(`[data-card="${id}"] button`)?.click();
+        const link = document.querySelector("#rip-read a")?.getAttribute("href");
+        expect(link).toBe(`#${id}`);
+        expect(document.getElementById(id)).not.toBeNull();
+      }
+    });
+
+    it("names only clips and pictures that exist in the hobby scenes", () => {
+      for (const b of document.querySelectorAll<HTMLElement>("[data-open]"))
+        expect(
+          document.querySelector(`.work-card video[data-src="/work/${b.dataset["open"]}.mp4"]`),
+        ).not.toBeNull();
+      for (const img of document.querySelectorAll("#top img, #worlds img"))
+        expect(existsSync(`public${img.getAttribute("src")}`)).toBe(true);
+    });
 
     it("estimates packages from the starting rates on the cards", () => {
       const rates = [...document.querySelectorAll(".pkg .price b")].map((b) => b.textContent);
