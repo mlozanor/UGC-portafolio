@@ -64,19 +64,25 @@
     cv.addEventListener('webglcontextlost',function(){api.ready=false;avatar.classList.remove('live')});
     return api;
   }
-  function face(p,src,x,y,size,key){
-    if(!p.v.on||!p.g||(key&&p.key===key))return;p.key=key;var s=p.c.width;p.g.clearRect(0,0,s,s);p.g.drawImage(src,x,y,size,size,0,0,s,s);
+  var wide=window.matchMedia?matchMedia('(min-width:861px)'):{matches:true};
+  function whole(p){return wide.matches&&!!p.c.closest('.greeter')}
+  // a round close-up of her face; beside the contact form on desktop, all of her
+  function face(p,src,key){
+    if(!p.v.on||!p.g||(key&&p.key===key))return;p.key=key;
+    var all=whole(p),w=p.c.width,h=all?Math.round(w*H/W):w;
+    if(p.c.height!==h)p.c.height=h;else p.g.clearRect(0,0,w,h);
+    if(all)p.g.drawImage(src,0,0,W,H,0,0,w,h);else p.g.drawImage(src,338,20,700,700,0,0,w,h);
   }
   function drawHead(now,heroOn){
     if(!art||!art.ready){
-      if(portrait.complete&&portrait.naturalWidth)peeks.forEach(function(p){face(p,portrait,338,20,700,'still')});
+      if(portrait.complete&&portrait.naturalWidth)peeks.forEach(function(p){face(p,portrait,'still')});
       return;
     }
     if(!heroOn&&!peeks.some(function(p){return p.v.on}))return;
     if(now>blinkAt){shut=now+150;blinkAt=now+2400+Math.random()*3600}
     art.draw(now/1000,clamp((shut-now)/45,0,1));
     avatar.classList.add('live');
-    peeks.forEach(function(p){face(p,canvas,338,20,700,'')});
+    peeks.forEach(function(p){face(p,canvas,'')});
   }
 
   // ---- Phone in her hand: tap for another clip ----
@@ -104,6 +110,13 @@
     return {name:'Nice to meet you! And you are?',email:(name?'Hi '+name.slice(0,18)+'! ':'')+'Where can I write back?',brand:'Ooh, which brand?',message:f.value.length>60?'I love where this is going':'Tell me everything!'}[f.name];
   }
   form.addEventListener('focusin',function(e){if(e.target.closest('.field')){watched=e.target;say(lines(watched))}});
+  // on desktop her phone shows the message as it is written
+  var chat=$('.greeter-phone');
+  function mirror(){
+    var v=form.elements,b=[['p','Hola! What are we making?'],['p',v.name.value.trim()&&'Hi, I\u2019m '+v.name.value.trim().slice(0,40)],['p',v.brand.value.trim()&&'From '+v.brand.value.trim().slice(0,40)],['p',v.message.value.trim().slice(-150)]];
+    chat.textContent='';b.forEach(function(x){if(!x[1])return;var n=document.createElement('p');n.textContent=x[1];chat.append(n)});
+  }
+  form.addEventListener('input',mirror);form.addEventListener('focusin',mirror);form.addEventListener('sent',mirror);mirror();
   form.addEventListener('focusout',function(){watched=null});
   form.addEventListener('input',function(e){if(e.target===watched&&watched.name==='message')say(lines(watched))});
   form.addEventListener('submit',function(){if(!form.checkValidity()){mood={kind:'no',at:performance.now()};say('Almost! Something is missing')}});
@@ -122,6 +135,7 @@
   function reading(face){
     var r=watched.getBoundingClientRect(),n=watched.value.length,row=watched.tagName==='TEXTAREA'?Math.floor(r.width/8.5):1e9;
     var x=r.left+14+Math.min(r.width-28,(n%row)*8.5),y=r.top+20+Math.min(r.height-30,Math.floor(n/row)*24);
+    if(wide.matches)return {x:clamp((x-face.left-face.width*.53)/620,-1,1),y:clamp((y-face.top-face.height*.235)/420,-1,1)};
     return {x:clamp((x-face.left-face.width/2)/(r.width*.5),-1,1),y:clamp((y-face.top-face.height*.45)/260,.35,1)};
   }
 
@@ -274,7 +288,7 @@
     else if(watched&&from&&contactOn.on)aim=reading(from);
     else if(p>.12&&heroOn.on)aim={x:0,y:0};
     else if(pointer&&from&&now-lastMove<(fine?6000:1500)){
-      var cx=from.left+from.width/2,cy=from.top+from.height*(heroOn.on?.235:.5);
+      var cx=from.left+from.width/2,cy=from.top+from.height*(heroOn.on||(contactOn.on&&wide.matches)?.235:.5);
       aim={x:clamp((pointer.x-cx)/(window.innerWidth*.42),-1,1),y:clamp((pointer.y-cy)/(window.innerHeight*.5),-1,1)};
     }else{var t=now/1000;aim={x:.62*Math.sin(t*.55)*Math.abs(Math.sin(t*.21+.6)),y:.25*Math.sin(t*.37)}}
     var q=1-Math.exp(-Math.min(.05,(now-prev)/1000)*8);

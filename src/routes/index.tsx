@@ -31,12 +31,15 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useEffect(() => {
-    // eslint-disable-next-line no-new-func
-    new Function(siteJs)();
-    // eslint-disable-next-line no-new-func
-    new Function(sectionsJs)();
-    // eslint-disable-next-line no-new-func
-    new Function(interactiveJs)();
+    for (const js of [siteJs, sectionsJs, interactiveJs]) {
+      // An error in one script must not take the whole page down with it.
+      try {
+        // eslint-disable-next-line no-new-func
+        new Function(js)();
+      } catch (error) {
+        console.error(error);
+      }
+    }
   }, []);
   return <div dangerouslySetInnerHTML={{ __html: content }} />;
 }

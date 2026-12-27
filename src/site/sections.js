@@ -17,7 +17,8 @@
     if(drafted&&v.indexOf(drafted)>-1)m.value=v.replace(drafted,function(){return text});
     else m.value=v.trim()?v.replace(/\s+$/,'')+'\n\n'+text:text;
     drafted=text;
-    $('#greeter').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+    var beside=mq('(min-width:861px)');
+    $(beside?'#contact-form':'#greeter').scrollIntoView({behavior:still?'auto':'smooth',block:beside?'center':'start'});
     $('#cf-name').focus({preventScroll:true});
   }
 
