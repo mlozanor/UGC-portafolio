@@ -12,17 +12,11 @@
   function onScreen(el,margin){var o={on:false};new IntersectionObserver(function(es){o.on=es[es.length-1].isIntersecting},{rootMargin:margin||'0px'}).observe(el);return o}
 
   // ---- Her: the illustration is split into layers and bent live in WebGL, so she turns, looks and blinks ----
-  // LOOK 2 swaps in two cut-out pictures instead. Add ?avatar=2 to the address to see it.
-  var photo=/[?&]avatar=2\b/.test(location.search);
-  var W=1300,H=1780,canvas=$('.avatar-live'),portrait=$('.avatar-still'),art=null,kiss=null,kissUntil=0;
+  var W=1300,H=1780,canvas=$('.avatar-live'),portrait=$('.avatar-still'),art=null;
   var look={x:0,y:0},lag={x:0,y:0},aim={x:0,y:0},pointer=null,lastMove=-1e9,blinkAt=2200,shut=0;
   window.addEventListener('pointermove',function(e){pointer={x:e.clientX,y:e.clientY};lastMove=performance.now()},{passive:true});
   var peeks=$$('.peek').map(function(c){return {c:c,g:c.getContext('2d'),v:onScreen(c),key:''}});
-  if(photo){
-    avatar.classList.add('photo');portrait.src='/avatar/photo-front.webp';portrait.width=portrait.height=1254;
-    portrait.alt='Mariana, with long blue hair, looking at the camera';
-    kiss=new Image();kiss.className='avatar-still avatar-kiss';kiss.alt='';kiss.src='/avatar/photo-kiss.webp';portrait.after(kiss);
-  }else art=paint(canvas);
+  art=paint(canvas);
   function paint(cv){
     var gl=still?null:cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return null;
     var fs='precision highp float;varying vec2 p;uniform sampler2D head,body,eyes;uniform vec2 look,lag;uniform float lid,time;'+
@@ -74,15 +68,6 @@
     if(!p.v.on||!p.g||(key&&p.key===key))return;p.key=key;var s=p.c.width;p.g.clearRect(0,0,s,s);p.g.drawImage(src,x,y,size,size,0,0,s,s);
   }
   function drawHead(now,heroOn){
-    if(photo){
-      // Cursor up and to the left, or a tap: the playful picture, which looks that way.
-      var up=now<kissUntil||(look.x<-.3&&look.y<.05)?1:0;
-      avatar.classList.toggle('kiss',!!up);
-      portrait.style.transform=kiss.style.transform='translate('+look.x*9+'px,'+Math.max(0,look.y*6)+'px) scale(1.015)';
-      var im=up&&kiss.complete?kiss:portrait;
-      if(im.complete&&im.naturalWidth)peeks.forEach(function(p){face(p,im,up?270:290,up?10:20,760,'p'+up)});
-      return;
-    }
     if(!art||!art.ready){
       if(portrait.complete&&portrait.naturalWidth)peeks.forEach(function(p){face(p,portrait,310,30,760,'still')});
       return;
@@ -107,7 +92,7 @@
   $('#avatar-swap').addEventListener('click',function(){held.next();shut=performance.now()+150});
   var bubble=$('#avatar-bubble'),hellos=['Hola!','Hi there!','Let\u2019s create!'],hi=0,hiT;
   $('#avatar-face').addEventListener('click',function(){
-    bubble.textContent=hellos[hi++%hellos.length];bubble.classList.add('on');shut=performance.now()+190;kissUntil=performance.now()+1900;
+    bubble.textContent=hellos[hi++%hellos.length];bubble.classList.add('on');shut=performance.now()+190;
     clearTimeout(hiT);hiT=setTimeout(function(){bubble.classList.remove('on')},1900);
   });
 

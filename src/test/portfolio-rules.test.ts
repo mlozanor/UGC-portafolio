@@ -110,7 +110,7 @@ describe("Portfolio rules", () => {
 
   it("ships every character, sticker and projector image", () => {
     for (const img of document.querySelectorAll('img[src^="/avatar/"]')) expect(existsSync(`public${img.getAttribute("src")}`)).toBe(true);
-    for (const name of ["art-head", "art-body", "art-eyes", "photo-front", "photo-kiss"]) expect(existsSync(`public/avatar/${name}.webp`)).toBe(true);
+    for (const name of ["art-head", "art-body", "art-eyes"]) expect(existsSync(`public/avatar/${name}.webp`)).toBe(true);
   });
 
   it("projects only clips that are also in the work grid", () => {
