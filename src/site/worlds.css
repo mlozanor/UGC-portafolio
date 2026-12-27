@@ -9,10 +9,17 @@ em,i{font-style:normal}
 #concerts,#raves,#cosplay,#pokemon{scroll-margin-top:64px}
 
 /* ---------- opening ---------- */
-.hero{--pw:min(300px,56vw,36vh);--mx:0;--my:0;position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px;padding:0;overflow:clip;background:radial-gradient(70% 70% at 50% 42%,var(--velvet),transparent 72%),var(--obsidian);display:grid;grid-template-rows:minmax(0,1fr) auto}
-.rip-lights{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(161,139,112,.13) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(48% 48% at 50% 46%,#000,transparent);mask:radial-gradient(48% 48% at 50% 46%,#000,transparent);transition:opacity .8s}
+.hero{--pw:min(300px,56vw,36vh);--mx:0;--my:0;position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px;padding:0;overflow:clip;background:#0C151D;display:grid;grid-template-rows:minmax(0,1fr) auto}
+/* the ruined rose window: the moon and the stone are separate, so they move apart as you look around */
+.nave{position:absolute;left:50%;top:0;height:128%;aspect-ratio:2400/1500;transform:translateX(-50%);pointer-events:none;background:#101E2A;background-image:radial-gradient(1px 1px at 12% 22%,#DED2BF,transparent) 0 0/170px 190px,radial-gradient(1.4px 1.4px at 58% 71%,#DED2BF,transparent) 0 0/230px 210px,radial-gradient(1px 1px at 81% 38%,#DED2BF,transparent) 0 0/130px 160px}
+.nave-moon{position:absolute;left:21.5%;top:-2%;width:55%;aspect-ratio:1;background:url(/pack/moon.webp) center/contain no-repeat;mix-blend-mode:screen;opacity:.92;transform:translate(calc(var(--mx)*-34px),calc(var(--my)*-22px));transition:transform .5s ease-out,filter 1.2s,opacity 1.2s}
+.open .nave-moon{opacity:1;filter:brightness(1.35)}
+.nave-stone{position:absolute;inset:0;width:100%;height:100%;max-width:none;transform:translate(calc(var(--mx)*7px),calc(var(--my)*4px)) scale(1.02);transition:transform .5s ease-out}
+.nave-shafts{position:absolute;inset:30% 12% 0;background:conic-gradient(from 150deg at 42% -18%,transparent 0 8deg,rgba(222,210,191,.17) 13deg,transparent 18deg 22deg,rgba(222,210,191,.13) 27deg,transparent 31deg 35deg,rgba(222,210,191,.16) 40deg,transparent 46deg 50deg,rgba(222,210,191,.1) 54deg,transparent 60deg);-webkit-mask:linear-gradient(transparent,#000 25%,transparent 92%);mask:linear-gradient(transparent,#000 25%,transparent 92%);filter:blur(5px)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,var(--obsidian) 6%,rgba(17,17,19,.7) 24%,transparent 44%)}
+.rip-table{z-index:2}
 .rip-table{position:relative;min-height:0}
-.rip-name{position:absolute;inset:0;font-size:clamp(6rem,12.3vw,14rem);line-height:.8;font-weight:700;color:var(--parchment)}
+.rip-name{position:absolute;inset:0;font-size:clamp(6rem,12.3vw,14rem);line-height:.8;font-weight:700;color:var(--parchment);text-shadow:0 0 26px rgba(12,21,29,.95),0 2px 5px rgba(12,21,29,.8)}
 .rip-name span{position:absolute;top:50%;transition:transform 1s cubic-bezier(.3,.9,.2,1),top 1s cubic-bezier(.3,.9,.2,1)}
 .open .rip-name span{top:clamp(18px,4vh,40px)}
 .rip-name span:first-child{right:calc(50% + var(--pw)*.4);transform:translateY(-50%);transform-origin:100% 0}
@@ -54,16 +61,14 @@ em,i{font-style:normal}
 @media (prefers-reduced-motion:no-preference){
   .open .rip-flash{animation:flash .9s ease-out}
   @keyframes flash{0%{opacity:0;transform:scale(.15)}18%{opacity:.8}100%{opacity:0;transform:scale(1)}}
-  .rip-lights{animation:turn 90s linear infinite}
-  @keyframes turn{to{transform:rotate(360deg)}}
   /* a glint runs along the tear line until someone pulls it */
   .sealed:not(.tearing) .strip-on::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,250,240,.9) 50%,transparent 60%) 0 0/260% 100%;animation:glint 2.6s ease-in-out infinite}
   @keyframes glint{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
 }
 
 /* the fan */
-.hand{--cw:min(236px,17.5vw,27vh);--gap:calc(var(--cw)*.93);list-style:none;margin:0;padding:0;position:absolute;left:50%;top:56%;z-index:2}
-.card{position:absolute;z-index:calc(4 - var(--a));width:var(--cw);aspect-ratio:5/7;margin:calc(var(--cw)*-.7) 0 0 calc(var(--cw)/-2);--a:max(var(--i),calc(var(--i)*-1));transform:translateY(4%) scale(.9);visibility:hidden;transition:transform .8s cubic-bezier(.2,1.1,.3,1),visibility 0s}
+.hand{--cw:min(228px,17vw,24.5vh);--gap:calc(var(--cw)*.93);list-style:none;margin:0;padding:0;position:absolute;left:50%;top:56%;z-index:2}
+.card{position:absolute;z-index:calc(4 - var(--a));width:var(--cw);aspect-ratio:5/8;margin:calc(var(--cw)*-.8) 0 0 calc(var(--cw)/-2);--a:max(var(--i),calc(var(--i)*-1));transform:translateY(4%) scale(.9);visibility:hidden;transition:transform .8s cubic-bezier(.2,1.1,.3,1),visibility 0s}
 .open .card{visibility:visible;transform:translate(calc(var(--i)*var(--gap)),calc(var(--a)*var(--a)*var(--cw)*.045)) rotate(calc(var(--i)*4.5deg));transition-delay:calc(.28s + (var(--i) + 2)*.09s)}
 .has-pick .card{transition-duration:.5s;transition-delay:0s!important}
 .open .card.picked{z-index:6;transform:translate(calc(var(--i)*var(--gap)),-7%) scale(1.13)}
@@ -74,15 +79,15 @@ em,i{font-style:normal}
 .lit .card-turn{transition-duration:.12s}
 .down .card-turn{transform:rotateY(calc(180deg + (var(--px,.5) - .5)*26deg)) rotateX(calc((.5 - var(--py,.5))*-20deg));transition-duration:.75s}
 .card-face,.card-back{position:absolute;inset:0;border-radius:7%/5%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 22px 40px -18px #000}
-.card-face{background:var(--obsidian)}
-.card-face::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;border:calc(var(--cw)*.032) solid var(--gold);box-shadow:inset 0 0 0 1px rgba(17,17,19,.7)}
-.card-art{position:absolute;inset:0;background:var(--teal)}
+.card-face{background:radial-gradient(circle at 30% 20%,#E9DFCE,var(--parchment) 55%,#C6B79F);color:var(--obsidian)}
+.card-face::before{content:"";position:absolute;inset:2.2% 3.4%;z-index:3;border-radius:4%/2.6%;border:calc(var(--cw)*.008) solid rgba(17,17,19,.75)}
+.card-face i{position:absolute;z-index:4;left:0;right:0;top:3.6%;text-align:center;font:600 calc(var(--cw)*.1)/1 var(--f-display)}
+.card-art{position:absolute;inset:10.5% 8% 15%;background:var(--teal);overflow:hidden;border-radius:50% 50% 3px 3px/24% 24% 3px 3px;box-shadow:0 0 0 calc(var(--cw)*.009) var(--obsidian)}
 .card-art>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;background:none}
 [data-card=cosplay] .card-art{background:radial-gradient(circle at 50% 34%,#A18B70,#48151F 72%)}
 [data-card=cosplay] .card-art>*{object-position:50% 100%}
 [data-card=rare] .card-art{background:conic-gradient(from 20deg at 50% 38%,#294C4D,#DED2BF,#A18B70,#48151F,#294C4D,#DED2BF,#142331,#A18B70,#294C4D)}
-.card-face::after{content:"";position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(to top,rgba(17,17,19,.95) 18%,transparent)}
-.card-face b{position:absolute;z-index:4;left:9%;right:6%;bottom:6.5%;font:700 calc(var(--cw)*.215)/.9 var(--f-display);color:var(--parchment);text-align:left}
+.card-face b{position:absolute;z-index:4;left:4%;right:4%;bottom:4.6%;font:700 calc(var(--cw)*.142)/1 var(--f-display);color:var(--obsidian);text-align:center;white-space:nowrap}
 .card-back{transform:rotateY(180deg);background:radial-gradient(circle,#294C4D,#142331 75%);color:var(--gold);border:calc(var(--cw)*.032) solid var(--gold)}
 .card-back svg{position:absolute;inset:0;width:100%;height:100%}
 @media (prefers-reduced-motion:no-preference){.open .down .card-back{animation:beckon 2.4s ease-in-out 1.6s infinite}@keyframes beckon{50%{box-shadow:0 0 46px 6px rgba(222,210,191,.5)}}}
@@ -97,7 +102,7 @@ em,i{font-style:normal}
   .rip-name span,.rip-name span:first-child,.rip-name span:last-child,.open .rip-name span:first-child,.open .rip-name span:last-child{position:static;transform:none}
   .pack{top:60%}
   .rip-foot{min-height:208px}
-  .hand{--cw:min(168px,34vw,25vh);--gap:calc(var(--cw)*.46);top:62%}
+  .hand{--cw:min(160px,33vw,21vh);--gap:calc(var(--cw)*.46);top:60.5%}
   .open .card{transform:translate(calc(var(--i)*var(--gap)),calc(var(--a)*var(--a)*var(--cw)*.05)) rotate(calc(var(--i)*8deg))}
   .open .has-pick .card:not(.picked){transform:translate(calc(var(--i)*var(--gap)*1.08),calc(38% + var(--a)*var(--a)*var(--cw)*.05)) rotate(calc(var(--i)*8deg)) scale(.84)}
   .open .card.picked{transform:translateY(-22%) scale(1.2)}
@@ -176,3 +181,56 @@ em,i{font-style:normal}
   .pull{--cw:min(38vw,220px)}
 }
 @media (max-width:360px){.wigs{grid-template-columns:1fr}}
+
+/* ---------- the black cat ---------- */
+.cat{position:absolute;z-index:6;width:var(--c,130px);pointer-events:none}
+.cat button{all:unset;display:block;width:100%;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.cat button:focus-visible{outline:2px solid var(--parchment);outline-offset:2px;border-radius:12px}
+.cat svg{display:block;width:100%;height:auto;overflow:visible}
+.cat-head,.cat-look{transition:transform .25s ease-out;transform-box:view-box;transform-origin:100px 118px}
+.cat-tail{transform-box:view-box;transform-origin:136px 236px}
+.cat-eyes{transform-box:view-box;transform-origin:100px 84px}
+.pet .cat-eyes{transform:scaleY(.14);animation:none!important}
+@media (prefers-reduced-motion:no-preference){
+  .cat-tail{animation:sway 4.5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(9deg) translateX(3px)}}
+  .cat-eyes{animation:blink 5.4s infinite}@keyframes blink{0%,95%,100%{transform:none}97%{transform:scaleY(.08)}}
+}
+.miau{position:absolute;right:86%;top:4%;padding:3px 14px 5px;border-radius:16px 16px 3px 16px;background:var(--parchment);color:var(--obsidian);font:400 1.7rem/1 "Reenie Beanie",cursive;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pet .miau{opacity:1;transform:none}
+.cat-hero{--c:clamp(120px,11vw,176px);right:max(5vw,calc((100vw - 1320px)/2));bottom:-6px}
+.cat-mail{--c:92px;right:26px;bottom:calc(100% - 5px)}
+.cat-rates{--c:104px;right:34px;bottom:calc(100% - 6px)}
+.mailbox,.rates .pkg{position:relative}
+.pkgs.rates{margin-top:120px}
+
+/* ---------- the lily pond ---------- */
+.intro,.intro-pin{background:#0E141B}
+.pond{position:absolute;inset:0;width:100%;height:100%}
+.intro .wrap{position:relative;z-index:2;width:100%}
+.intro-text{text-shadow:0 0 18px #0E141B,0 0 5px #0E141B}
+.lilies{position:absolute;inset:0;overflow:hidden}
+.lilies img[src*=pad]{filter:brightness(.6) saturate(.8)}.lilies img[src*=lotus]{filter:brightness(.86) saturate(.72)}
+.lilies img{position:absolute;max-width:none;height:auto;z-index:1;pointer-events:none}
+.l1{width:32vw;left:-9vw;bottom:-3vh}.l2{width:20vw;left:19vw;bottom:-5vh}.l3{width:30vw;right:-8vw;bottom:4vh}.l4{width:15vw;right:-3vw;top:7vh}
+.l2,.l3{transform:scaleX(-1)}
+.l5{width:19vw;left:1vw;bottom:1vh}.l6{width:11vw;left:22vw;bottom:-2vh}.l7{width:12vw;right:6vw;bottom:9vh}.l8{width:10vw;right:0;top:-1vh}
+@media (prefers-reduced-motion:no-preference){.lilies img{animation:bob 7s ease-in-out infinite}.lilies img:nth-child(2n){animation-duration:9s;animation-delay:-3s}@keyframes bob{50%{translate:0 7px;rotate:1.2deg}}}
+@media (max-width:860px){.l1{width:66vw;left:-22vw}.l2{width:44vw;left:30vw}.l3{width:58vw;right:-24vw;bottom:7vh}.l4{width:34vw;right:-10vw;top:3vh}.l5{width:40vw;left:-3vw}.l6{width:24vw;left:41vw}.l7{width:28vw;right:2vw;bottom:9vh}.l8{width:23vw;right:-2vw}}
+
+/* ---------- about: torn photographs and notes ---------- */
+.about .reel-stack .phone{border-radius:0;padding:9px 9px 30px;background:#E4D9C7;box-shadow:none;clip-path:polygon(0 1%,7% 0,16% 1.2%,29% .2%,41% 1.4%,55% .1%,68% 1.1%,81% 0,92% 1.2%,100% .3%,99% 12%,100% 25%,98.7% 39%,99.8% 54%,98.6% 68%,100% 82%,99% 98%,90% 100%,79% 98.7%,66% 99.9%,52% 98.5%,39% 99.8%,25% 98.6%,12% 100%,1% 98.8%,.2% 84%,1.3% 70%,0 55%,1.2% 41%,.1% 27%,1.2% 13%)}
+.about .reel-stack .screen{border-radius:2px}
+.about .reel-stack{filter:drop-shadow(0 18px 20px rgba(0,0,0,.55))}
+.about-photo-wrap{position:relative}
+.scrap{position:absolute;z-index:4;padding:14px 20px 12px;background:#D8CBB5;color:#1b1a1c;font:400 2rem/.9 "Reenie Beanie",cursive;clip-path:polygon(0 4%,12% 0,28% 5%,47% 1%,66% 5%,84% 0,100% 5%,98% 30%,100% 58%,97% 96%,80% 100%,61% 95%,40% 100%,20% 96%,2% 100%,3% 66%,0 38%);pointer-events:none}
+.n1{left:2%;top:9%;transform:rotate(-7deg)}.n2{right:0;bottom:15%;transform:rotate(5deg)}
+@media (max-width:860px){.scrap{font-size:1.7rem;padding:11px 16px 9px}.n1{left:0;top:2%}.n2{bottom:20%}.cat-hero{--c:80px;right:14px;bottom:-34px}.rip-foot{padding-bottom:30px}.contact-side,.rates .pkg.hl{margin-top:92px}.pkgs.rates{margin-top:0}}
+
+/* ---------- cosplay: a gilded mirror behind her ---------- */
+.cosplay .avatar{isolation:isolate}
+.cosplay .avatar::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;top:-5%;bottom:-14%;border-radius:50%;background:radial-gradient(ellipse at 38% 28%,#33424c,#172028 55%,#0c0f13);border:12px solid var(--gold);box-shadow:0 0 0 5px #59493a,0 0 0 9px #C5AE8D,0 0 0 13px #4a3c2e,0 0 70px rgba(222,170,110,.32),inset 0 0 0 3px #59493a,inset 0 0 40px #000}
+@media (max-width:860px){.cosplay .avatar{margin-top:44px}}
+/* short laptop screens: keep the lifted card clear of the name */
+@media (min-width:861px) and (max-height:800px){.hand{--cw:min(228px,17vw,21.5vh);top:58%}.open .card.picked{transform:translate(calc(var(--i)*var(--gap)),-2%) scale(1.1)}}
+/* short phones, and phones with the browser bars showing: name on one line, smaller fan */
+@media (max-width:860px) and (max-height:740px){.rip-name{font-size:min(12vw,4.4rem);white-space:nowrap}.rip-name span,.rip-name span:first-child,.rip-name span:last-child{display:inline}.hand{--cw:min(160px,33vw,16.4vh);--gap:calc(var(--cw)*.6);top:58.5%}.pack{top:56%}}

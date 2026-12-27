@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400..800&family=Figtree:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400..800&family=Reenie+Beanie&family=Figtree:wght@400;500;600&display=swap",
       },
       { rel: "stylesheet", href: siteCss },
       { rel: "stylesheet", href: worldsCss },

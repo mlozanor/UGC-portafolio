@@ -209,7 +209,7 @@
         if(s.held)continue;
         if(!s.free){var q=1-Math.exp(-h*9);s.x+=(s.hx-s.x)*q;s.y+=(s.hy-s.y)*q;s.a+=(0-s.a)*q;s.vx=s.vy=s.va=0;continue}
         s.vy+=2100*h;s.x+=s.vx*h;s.y+=s.vy*h;s.a+=s.va*h;
-        if(s.y>H-s.r){s.y=H-s.r;s.vy=s.vy>90?-s.vy*.45:0;s.vx*=Math.exp(-h*2.2);s.va=s.vx/s.r*.8}
+        if(s.y>H-s.r){if(s.vy>260)window.dispatchEvent(new CustomEvent('splash',{detail:{x:s.x,y:H-s.r*.6,k:s.vy/1400}}));s.y=H-s.r;s.vy=s.vy>90?-s.vy*.45:0;s.vx*=Math.exp(-h*2.2);s.va=s.vx/s.r*.8}
         if(s.y<s.r){s.y=s.r;s.vy=Math.abs(s.vy)*.4}
         if(s.x<s.r){s.x=s.r;s.vx=Math.abs(s.vx)*.6}else if(s.x>W-s.r){s.x=W-s.r;s.vx=-Math.abs(s.vx)*.6}
       }

@@ -23,7 +23,7 @@
     concerts:function(){
       var s='<rect width="200" height="280" fill="#142331"/><g>';
       [[30,-34],[66,6],[100,0],[134,-6],[170,34]].forEach(function(b,i){s+='<path d="M'+b[0]+' -6L'+(b[0]+b[1]-30)+' 250h60z" fill="url(#cb'+(i%2)+')"/>'});
-      s+='</g><ellipse cx="100" cy="212" rx="120" ry="42" fill="#DED2BF" opacity=".28"/><g fill="currentColor" color="#1d3142">'+crowd(200,280,196,11,7)+'</g><g fill="currentColor" color="#111113">'+crowd(200,280,222,8,31)+'</g>';
+      s+='</g><path d="M112 34a26 26 0 1 0 14 44a22 22 0 1 1-14-44z" fill="#DED2BF"/><ellipse cx="100" cy="212" rx="120" ry="42" fill="#DED2BF" opacity=".28"/><g fill="currentColor" color="#1d3142">'+crowd(200,280,196,11,7)+'</g><g fill="currentColor" color="#111113">'+crowd(200,280,222,8,31)+'</g>';
       return '<svg viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cb0" x2="0" y2="1"><stop stop-color="#DED2BF" stop-opacity=".85"/><stop offset="1" stop-color="#A18B70" stop-opacity="0"/></linearGradient><linearGradient id="cb1" x2="0" y2="1"><stop stop-color="#5F9C9B" stop-opacity=".8"/><stop offset="1" stop-color="#294C4D" stop-opacity="0"/></linearGradient></defs>'+s+'</svg>';
     },
     raves:function(){
@@ -101,6 +101,26 @@
     });
   })();
 
+  // ---- The black cat: sits around the page, watches the pointer and answers when tapped ----
+  (function(){
+    var CAT='<svg viewBox="0 0 200 260"><defs><linearGradient id="cat-fur" x1="0" x2="1" y2=".3"><stop stop-color="#34414d"/><stop offset=".16" stop-color="#15171b"/><stop offset="1" stop-color="#08080a"/></linearGradient></defs><g class="cat-tail"><path d="M132 236c34 6 52-12 48-40-3-20-20-26-18-44 1-10 10-14 16-9" fill="none" stroke="#566572" stroke-width="16.6"/><path d="M132 236c34 6 52-12 48-40-3-20-20-26-18-44 1-10 10-14 16-9" fill="none" stroke-linecap="round" stroke="#0b0b0e" stroke-width="14.4" stroke-linecap="round"/></g><path d="M66 118c-22 26-36 62-36 98 0 26 14 38 40 38h66c22 0 30-14 28-38-3-40-18-74-38-96z" fill="url(#cat-fur)" stroke="#566572" stroke-width="1.3"/><path d="M74 168c-4 28-4 56-6 78-10 0-16 4-16 9h42l3-60 6 60h42c0-6-7-9-16-9-3-24-3-50-8-76z" fill="#0e0f12"/><g class="cat-head"><path d="M52 66C46 44 44 22 49 6c14 6 27 18 36 31 10-3 21-3 31 0 9-13 21-25 35-31 5 16 3 38-3 60 5 12 6 24 2 35-7 20-28 32-50 32s-43-12-50-32c-4-11-3-23 2-35z" fill="url(#cat-fur)" stroke="#566572" stroke-width="1.3"/><path d="M57 22c7 5 13 12 18 20-7 4-12 9-16 15-3-12-4-24-2-35zM143 22c-7 5-13 12-18 20 7 4 12 9 16 15 3-12 4-24 2-35z" fill="#2a1a20"/><g class="cat-eyes"><path d="M62 84c8-12 22-12 29 2-8 9-21 10-29-2zM138 84c-8-12-22-12-29 2 8 9 21 10 29-2z" fill="#C9BE8E"/><g class="cat-look" fill="#08080a"><ellipse cx="77" cy="84" rx="4.6" ry="7.4"/><ellipse cx="123" cy="84" rx="4.6" ry="7.4"/></g><g fill="#fff" opacity=".85"><circle cx="80" cy="80" r="1.7"/><circle cx="126" cy="80" r="1.7"/></g></g><path d="M95 101h10l-5 6z" fill="#3a2a2e"/><path d="M100 107c-1 6-7 8-11 5M100 107c1 6 7 8 11 5M84 106l-34-6M84 110l-34 4M116 106l34-6M116 110l34 4" fill="none" stroke="#6b6a68" stroke-width=".9" stroke-linecap="round" opacity=".7"/></g></svg>';
+    var cats=$$('.cat').map(function(c,i){
+      // each copy needs its own gradient id
+      c.innerHTML='<button type="button" aria-label="Pet the cat">'+CAT.replace(/cat-fur/g,'cat-fur-'+i)+'</button><span class="miau" role="status"></span>';
+      var o={c:c,look:$('.cat-look',c),head:$('.cat-head',c),on:false,t:0},says=['miau','prrr','miau?','prrrrr'],n=0;
+      seen(c,function(v){o.on=v});
+      $('button',c).addEventListener('click',function(){
+        var m=$('.miau',c);m.textContent=says[n++%says.length];c.classList.add('pet');clearTimeout(o.t);o.t=setTimeout(function(){c.classList.remove('pet')},1500);
+      });
+      return o;
+    });
+    if(still)return;
+    addEventListener('pointermove',function(e){cats.forEach(function(o){
+      if(!o.on)return;var r=o.c.getBoundingClientRect(),x=clamp((e.clientX-r.left-r.width*.5)/320,-1,1),y=clamp((e.clientY-r.top-r.height*.33)/260,-1,1);
+      o.look.style.transform='translate('+(x*8).toFixed(1)+'px,'+(y*3.4).toFixed(1)+'px)';o.head.style.transform='translate('+(x*3).toFixed(1)+'px,'+(y*2).toFixed(1)+'px) rotate('+(x*3.5).toFixed(1)+'deg)';
+    })},{passive:true});
+  })();
+
   // ---- A canvas that sizes itself and only draws on screen ----
   function scene(cv,draw){
     var g=cv.getContext&&cv.getContext('2d');if(!g)return {g:null,redraw:function(){}};
@@ -112,6 +132,30 @@
     seen(cv,function(v){if(v&&!on){on=true;size();once()}else if(!v)on=false});
     return o;
   }
+
+  // ---- The lily pond: moonlight on the water, ripples under the pointer and under every sticker that lands ----
+  (function(){
+    var cv=$('#pond');if(!cv)return;
+    var r=seeded(5),rings=[],last=0,glints=[],sparks=[];
+    for(var i=0;i<260;i++){var d=Math.pow(r(),1.5);glints.push({y:d,x:(r()+r()-1)*(.05+d*.17),w:(4+d*34)*(.3+r()),s:1+r()*3,p:r()*6.3})}
+    for(i=0;i<34;i++)sparks.push({x:i%3?.5+(r()-.5)*.34:r(),y:.05+r()*.93,s:.5+r()*1.1,p:r()*6.3,k:3+r()*6});
+    function ring(x,y,k){rings.push({x:x,y:y,k:clamp(k,.3,1.3),t:0});if(rings.length>26)rings.shift()}
+    var s=scene(cv,function(g,w,h,t,dt){
+      var b=g.createLinearGradient(0,0,0,h);b.addColorStop(0,'#0d1117');b.addColorStop(.5,'#111b26');b.addColorStop(1,'#0c0d10');g.fillStyle=b;g.fillRect(0,0,w,h);
+      var mx=w*(w<861?.5:.66);
+      g.globalCompositeOperation='lighter';
+      var m=g.createRadialGradient(mx,0,0,mx,0,h*1.05);m.addColorStop(0,'rgba('+PARCH+',.24)');m.addColorStop(1,'rgba('+PARCH+',0)');g.save();g.translate(mx,0);g.scale(.42,1);g.translate(-mx,0);g.fillStyle=m;g.fillRect(mx-h*1.3,0,h*2.6,h);g.restore();
+      glints.forEach(function(q){var a=Math.sin(t*q.s+q.p);if(a<0)return;g.fillStyle='rgba('+PARCH+','+(a*.42).toFixed(3)+')';g.beginPath();g.ellipse(mx+q.x*w+Math.sin(t*.7+q.p)*7,q.y*h,q.w*(.5+a*.5),1+q.y*2.2,0,0,7);g.fill()});
+      sparks.forEach(function(q){var a=Math.pow(Math.max(0,Math.sin(t*.9*q.s+q.p)),6);if(a<.02)return;var x=q.x*w+(mx/w-.5)*w*(q.x>.3&&q.x<.7?1:0),y=q.y*h,k=q.k*(1+a)*1.5;
+        g.fillStyle='rgba(255,238,214,'+a.toFixed(3)+')';g.beginPath();for(var j=0;j<8;j++){var u=j*Math.PI/4,z=j%2?k*.13:k;g.lineTo(x+Math.cos(u)*z,y+Math.sin(u)*z)}g.fill()});
+      rings=rings.filter(function(q){q.t+=dt;return q.t<2.6});
+      rings.forEach(function(q){for(var j=0;j<3;j++){var u=q.t-j*.2;if(u<0)continue;var R=(14+u*120)*q.k,a=(1-u/2.6)*.4*(1-j*.25);if(a<=0)continue;g.strokeStyle='rgba('+PARCH+','+a.toFixed(3)+')';g.lineWidth=1.4;g.beginPath();g.ellipse(q.x,q.y,R,R*.36,0,0,7);g.stroke()}});
+      g.globalCompositeOperation='source-over';
+    });
+    function touch(e){var b=cv.getBoundingClientRect(),n=performance.now();if(e.type==='pointermove'&&n-last<170)return;last=n;ring(e.clientX-b.left,e.clientY-b.top,e.type==='pointerdown'?1.2:.5)}
+    var pin=cv.parentNode;pin.addEventListener('pointermove',touch);pin.addEventListener('pointerdown',touch);
+    addEventListener('splash',function(e){ring(e.detail.x,e.detail.y,e.detail.k)});
+  })();
 
   // ---- Concerts: beams follow the pointer, and every phone you touch lights up ----
   (function(){
