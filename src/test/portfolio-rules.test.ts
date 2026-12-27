@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import content from "../site/content.html?raw";
 import script from "../site/site.js?raw";
+import sections from "../site/sections.js?raw";
 
 describe("Portfolio rules", () => {
   beforeEach(() => {
@@ -139,5 +140,58 @@ describe("Portfolio rules", () => {
     }
     form?.dispatchEvent(new Event("submit", { cancelable: true }));
     expect(document.querySelector("#form-status")?.textContent).toMatch(/name, a valid email and a message/);
+  });
+
+  describe("with the section interactions", () => {
+    beforeEach(() => {
+      vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} });
+      vi.stubGlobal("matchMedia", () => ({ matches: true }));
+      Element.prototype.scrollIntoView = () => {};
+      new Function(sections)();
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    const price = () => document.querySelector("#b-price")?.textContent;
+    const videos = (n: number) => {
+      const range = document.querySelector<HTMLInputElement>("#b-count");
+      if (!range) throw new Error("no slider");
+      range.value = String(n);
+      range.dispatchEvent(new Event("input"));
+    };
+
+    it("estimates packages from the starting rates on the cards", () => {
+      const rates = [...document.querySelectorAll(".pkg .price b")].map((b) => b.textContent);
+      videos(1);
+      expect(price()).toBe(rates[0]);
+      videos(2);
+      expect(price()).toBe("$300");
+      document.querySelector<HTMLInputElement>("#b-monthly")?.click();
+      expect(price()).toBe(rates[1]);
+    });
+
+    it("sends the package to the message without losing what was typed", () => {
+      const message = document.querySelector<HTMLTextAreaElement>("#cf-message");
+      if (!message) throw new Error("no message field");
+      message.value = "My own words.";
+      videos(2);
+      document.querySelector<HTMLButtonElement>("#b-send")?.click();
+      videos(1);
+      document.querySelector<HTMLButtonElement>("#b-send")?.click();
+      expect(message.value).toMatch(/^My own words\./);
+      expect(message.value).toMatch(/- 1 video\n/);
+      expect(message.value.match(/I built this package/g)).toHaveLength(1);
+    });
+
+    it("turns service cards over and keeps every brand reachable", () => {
+      expect(document.querySelectorAll(".svc .svc-turn")).toHaveLength(12);
+      for (const v of document.querySelectorAll(".svc video")) expect(existsSync(`public${v.getAttribute("data-src")}`)).toBe(true);
+      const card = document.querySelector<HTMLElement>(".svc");
+      card?.click();
+      expect(card?.classList.contains("turned")).toBe(true);
+      for (const b of document.querySelectorAll<HTMLButtonElement>(".brand-cats button")) {
+        b.click();
+        expect(document.getElementById(b.getAttribute("aria-controls") ?? "")?.hidden).toBe(false);
+      }
+    });
   });
 });

@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import siteCss from "../site/site.css?url";
 import content from "../site/content.html?raw";
 import siteJs from "../site/site.js?raw";
+import sectionsJs from "../site/sections.js?raw";
 import interactiveJs from "../site/interactive.js?raw";
 
 export const Route = createFileRoute("/")({
@@ -32,6 +33,8 @@ function Index() {
   useEffect(() => {
     // eslint-disable-next-line no-new-func
     new Function(siteJs)();
+    // eslint-disable-next-line no-new-func
+    new Function(sectionsJs)();
     // eslint-disable-next-line no-new-func
     new Function(interactiveJs)();
   }, []);

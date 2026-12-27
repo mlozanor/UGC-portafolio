@@ -96,6 +96,35 @@
     clearTimeout(hiT);hiT=setTimeout(function(){bubble.classList.remove('on')},1900);
   });
 
+  // ---- Contact: she peeks over the form, reads along and celebrates a sent message ----
+  var form=$('#contact-form'),greeter=$('#greeter'),says=$('.greeter-bubble'),watched=null,mood={kind:'',at:-1e9};
+  function say(t){if(says.textContent===t)return;says.textContent=t;if(!still&&says.animate)says.animate([{transform:'scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.3,1.6,.5,1)'})}
+  function lines(f){
+    var name=form.elements.name.value.trim().split(/\s+/)[0];
+    return {name:'Nice to meet you! And you are?',email:(name?'Hi '+name.slice(0,18)+'! ':'')+'Where can I write back?',brand:'Ooh, which brand?',message:f.value.length>60?'I love where this is going':'Tell me everything!'}[f.name];
+  }
+  form.addEventListener('focusin',function(e){if(e.target.closest('.field')){watched=e.target;say(lines(watched))}});
+  form.addEventListener('focusout',function(){watched=null});
+  form.addEventListener('input',function(e){if(e.target===watched&&watched.name==='message')say(lines(watched))});
+  form.addEventListener('submit',function(){if(!form.checkValidity()){mood={kind:'no',at:performance.now()};say('Almost! Something is missing')}});
+  form.addEventListener('sent',function(){
+    watched=null;mood={kind:'yes',at:performance.now()};say('Gracias! Talk soon');
+    if(still||!greeter.animate)return;
+    var pics=['lipstick','camera','sparkle','serum','polish','cards'];
+    for(var i=0;i<22;i++){
+      var c=document.createElement('img');c.src='/avatar/'+pics[i%pics.length]+'.webp';c.alt='';c.className='pop';greeter.append(c);
+      var a=-Math.PI*(.08+.84*Math.random()),d=140+Math.random()*190,x=Math.cos(a)*d,y=Math.sin(a)*d,r=Math.random()*720-360;
+      c.animate([{transform:'translate(0,0) scale(.3)',opacity:1,easing:'cubic-bezier(.1,.8,.4,1)'},{transform:'translate('+x+'px,'+y+'px) rotate('+r/2+'deg) scale(1)',opacity:1,offset:.4,easing:'ease-in'},{transform:'translate('+x*1.25+'px,'+(y+420)+'px) rotate('+r+'deg) scale(.8)',opacity:0}],
+        {duration:1700+Math.random()*700}).onfinish=function(){this.effect.target.remove()};
+    }
+  });
+  // where on the form she is looking: roughly the end of what has been typed
+  function reading(face){
+    var r=watched.getBoundingClientRect(),n=watched.value.length,row=watched.tagName==='TEXTAREA'?Math.floor(r.width/8.5):1e9;
+    var x=r.left+14+Math.min(r.width-28,(n%row)*8.5),y=r.top+20+Math.min(r.height-30,Math.floor(n/row)*24);
+    return {x:clamp((x-face.left-face.width/2)/(r.width*.5),-1,1),y:clamp((y-face.top-face.height*.45)/260,.35,1)};
+  }
+
   // ---- Scroll scenes ----
   var hero=$('#top'),stage=$('.stage'),copy=$('.hero-copy'),cue=$('.scroll-cue'),paper=$('.avatar-paper'),screen=$('.avatar-screen');
   var intro=$('#intro'),pin=$('.intro-pin'),hint=$('#intro-hint'),geo=null;
@@ -240,7 +269,10 @@
   function gaze(now,p){
     var from=heroOn.on?avatar.getBoundingClientRect():null;
     if(!from){var k=peeks.filter(function(q){return q.v.on})[0];if(k)from=k.c.getBoundingClientRect()}
-    if(p>.12&&heroOn.on)aim={x:0,y:0};
+    var since=(now-mood.at)/1000;
+    if(!heroOn.on&&contactOn.on&&since<1.5)aim=mood.kind==='yes'?{x:.15,y:.75*Math.sin(since*13)}:{x:.7*Math.sin(since*14),y:.1};
+    else if(watched&&from&&contactOn.on)aim=reading(from);
+    else if(p>.12&&heroOn.on)aim={x:0,y:0};
     else if(pointer&&from&&now-lastMove<(fine?6000:1500)){
       var cx=from.left+from.width/2,cy=from.top+from.height*(heroOn.on?.235:.5);
       aim={x:clamp((pointer.x-cx)/(window.innerWidth*.42),-1,1),y:clamp((pointer.y-cy)/(window.innerHeight*.5),-1,1)};
