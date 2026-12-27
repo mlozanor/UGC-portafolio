@@ -15,7 +15,7 @@
   var W=1300,H=1780,canvas=$('.avatar-live'),portrait=$('.avatar-still'),art=null;
   var look={x:0,y:0},lag={x:0,y:0},aim={x:0,y:0},pointer=null,lastMove=-1e9,blinkAt=2200,shut=0;
   window.addEventListener('pointermove',function(e){pointer={x:e.clientX,y:e.clientY};lastMove=performance.now()},{passive:true});
-  var peeks=$$('.peek').map(function(c){return {c:c,g:c.getContext('2d'),v:onScreen(c),key:''}});
+  var peeks=$$('.peek').map(function(c){return {c:c,g:c.getContext('2d'),v:onScreen(c),key:'',guide:!!c.closest('.guide')}}),guide=peeks.filter(function(p){return p.guide})[0];
   art=paint(canvas);
   function paint(cv){
     var gl=still?null:cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return null;
@@ -66,12 +66,13 @@
   }
   var wide=window.matchMedia?matchMedia('(min-width:861px)'):{matches:true};
   function whole(p){return wide.matches&&!!p.c.closest('.greeter')}
-  // a round close-up of her face; beside the contact form on desktop, all of her
+  // which part of the picture each small canvas shows: a close-up of her face, her head and shoulders
+  // for the guide, or all of her beside the contact form on desktop
   function face(p,src,key){
     if(!p.v.on||!p.g||(key&&p.key===key))return;p.key=key;
-    var all=whole(p),w=p.c.width,h=all?Math.round(w*H/W):w;
+    var r=whole(p)?[0,0,W,H]:p.guide?[113,14,1150,950]:[338,20,700,700],w=p.c.width,h=Math.round(w*r[3]/r[2]);
     if(p.c.height!==h)p.c.height=h;else p.g.clearRect(0,0,w,h);
-    if(all)p.g.drawImage(src,0,0,W,H,0,0,w,h);else p.g.drawImage(src,338,20,700,700,0,0,w,h);
+    p.g.drawImage(src,r[0],r[1],r[2],r[3],0,0,w,h);
   }
   function drawHead(now,heroOn){
     if(!art||!art.ready){
@@ -298,7 +299,7 @@
   function frame(now){
     var dt=Math.min(.033,(now-prev)/1000),p=0;
     if(heroOn.on)p=zoom();
-    if(heroOn.on||introOn.on||contactOn.on){gaze(now,p);drawHead(now,heroOn.on&&p<.7)}
+    if(heroOn.on||introOn.on||contactOn.on||(guide&&guide.v.on)){gaze(now,p);drawHead(now,heroOn.on&&p<.7)}
     if(introOn.on){
       var ip=progress(intro);
       lit=light(words,Math.ceil(clamp((ip-.02)/.70,0,1)*words.length),lit);
