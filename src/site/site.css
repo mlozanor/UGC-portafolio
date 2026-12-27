@@ -352,18 +352,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 58% at 74% 52%,var(--accent-soft),transparent 72%)}
 .hero .stage>.wrap{position:relative;width:100%;align-self:stretch;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px)}
 .hero-copy{position:relative;z-index:3;padding-block:32px}
-.avatar{position:relative;align-self:end;justify-self:center;width:min(100%,calc((100svh - 92px)*.7303),620px);aspect-ratio:1300/1780;transform-origin:52.92% 78.93%;margin-top:20px;margin-bottom:-6px}
+.avatar{position:relative;align-self:end;justify-self:center;width:min(100%,calc((100svh - 92px)*.7303),620px);aspect-ratio:1300/1780;transform-origin:52.92% 71.35%;margin-top:20px;margin-bottom:-6px}
 .avatar-still,.avatar-live{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .avatar-live{opacity:0}
 .avatar.live .avatar-live{opacity:1}
 .avatar.live .avatar-still{opacity:0}
 /* the phone's display, measured from the 3D render */
-.avatar-screen{position:absolute;left:38.4%;top:59.6%;width:29.05%;height:38.6%;overflow:hidden;background:#0D1322;border-radius:9% / 5%}
+.avatar-screen{position:absolute;left:39.7%;top:54.6%;width:26.5%;height:33.5%;overflow:hidden;background:#0D1322;border-radius:10% / 6%}
 .avatar-screen .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .avatar-paper{position:absolute;inset:0;background:var(--paper);opacity:0}
 .avatar-hit{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:24px;-webkit-tap-highlight-color:transparent}
-.avatar-face{left:24%;top:3%;width:56%;height:50%}
-.avatar-swap{left:38.4%;top:59.6%;width:29.05%;height:38.6%}
+.avatar-face{left:25%;top:2%;width:55%;height:46%}
+.avatar-swap{left:39.7%;top:54.6%;width:26.5%;height:33.5%}
 .avatar-bubble{position:absolute;left:74%;top:3%;z-index:2;white-space:nowrap;padding:9px 16px;border-radius:20px 20px 20px 4px;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-style:italic;font-size:1.2rem;line-height:1.2;opacity:0;transform:scale(.6);transform-origin:0 100%;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 .avatar-bubble.on{opacity:1;transform:none}
 .scroll-cue{position:absolute;left:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));bottom:18px;font:500 .74rem var(--f-mono);color:var(--muted);z-index:4;display:none;pointer-events:none}

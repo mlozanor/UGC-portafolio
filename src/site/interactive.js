@@ -22,20 +22,20 @@
     var fs='precision highp float;varying vec2 p;uniform sampler2D head,body,eyes;uniform vec2 look,lag;uniform float lid,time;'+
       'const vec2 S=vec2(1300.,1780.);'+
       // how far a point of the picture moves when she turns: a soft egg-shaped head plus a nose, fading out down the hair
-      'vec2 bend(vec2 q){float w=1.-smoothstep(780.,1130.,q.y);vec2 a=mix(look,lag,smoothstep(560.,980.,q.y));'+
-      'vec2 e=(q-vec2(688.,470.))/vec2(440.,560.);float k=1.-dot(e,e);float z=300.*sqrt(.5*(k+sqrt(k*k+.05)))-95.;'+
-      'vec2 n=(q-vec2(684.,575.))/vec2(46.,62.);z+=46.*exp(-dot(n,n));'+
-      'float roll=a.x*.16;vec2 d=vec2((q.x-688.)*(cos(a.x)-1.)+z*sin(a.x)-(q.y-880.)*roll,z*sin(a.y)+(q.y-820.)*(cos(a.y)-1.)+(q.x-688.)*roll);'+
-      'float h=smoothstep(650.,950.,q.y)*smoothstep(120.,260.,abs(q.x-688.));d.x+=h*4.*sin(time*.9+q.y*.006);return d*w;}'+
+      'vec2 bend(vec2 q){float w=1.-smoothstep(700.,1010.,q.y);vec2 a=mix(look,lag,smoothstep(500.,880.,q.y));'+
+      'vec2 e=(q-vec2(686.,420.))/vec2(396.,504.);float k=1.-dot(e,e);float z=270.*sqrt(.5*(k+sqrt(k*k+.05)))-85.;'+
+      'vec2 n=(q-vec2(680.,520.))/vec2(41.,56.);z+=41.*exp(-dot(n,n));'+
+      'float roll=a.x*.16;vec2 d=vec2((q.x-686.)*(cos(a.x)-1.)+z*sin(a.x)-(q.y-790.)*roll,z*sin(a.y)+(q.y-735.)*(cos(a.y)-1.)+(q.x-686.)*roll);'+
+      'float h=smoothstep(585.,850.,q.y)*smoothstep(110.,235.,abs(q.x-686.));d.x+=h*4.*sin(time*.9+q.y*.006);return d*w;}'+
       'vec4 pre(vec4 c){return vec4(c.rgb*c.a,c.a);}'+
-      'vec4 eye(vec2 q,vec2 r){return texture2D(eyes,(q-vec2(480.,395.)+r)/vec2(400.,320.));}'+
-      'void main(){vec4 b=pre(texture2D(body,p/S));vec2 f=abs(p-vec2(688.,1405.))-vec2(200.,355.)+48.;'+
-      'float phone=length(max(f,0.))-48.;if(phone<-1.||p.y>1175.){gl_FragColor=b;return;}'+
+      'vec4 eye(vec2 q,vec2 r){return texture2D(eyes,(q-vec2(470.,350.)+r)/vec2(400.,320.));}'+
+      'void main(){vec4 b=pre(texture2D(body,p/S));vec2 f=abs(p-vec2(688.,1270.))-vec2(179.,306.)+44.;'+
+      'float phone=length(max(f,0.))-44.;if(phone<-1.||p.y>1062.){gl_FragColor=b;return;}'+
       'vec2 s=p;for(int i=0;i<9;i++)s=p-bend(s);'+
-      'vec4 c=vec4(0.);if(s.x>0.&&s.y>0.&&s.x<1300.&&s.y<1178.)c=texture2D(head,s/vec2(1300.,1180.));'+
-      'if(s.x>482.&&s.x<878.&&s.y>397.&&s.y<513.){float m=eye(s,vec2(0.,120.)).r;'+
-      'vec2 o=vec2(look.x*42.,look.y*30.);'+
-      'vec2 l=s-vec2(576.3,465.5)-o,r=s-vec2(775.,463.3)-o;vec4 i=vec4(0.);'+
+      'vec4 c=vec4(0.);if(s.x>0.&&s.y>0.&&s.x<1300.&&s.y<1068.)c=texture2D(head,s/vec2(1300.,1070.));'+
+      'if(s.x>472.&&s.x<868.&&s.y>352.&&s.y<468.){float m=eye(s,vec2(0.,120.)).r;'+
+      'vec2 o=vec2(look.x*36.,look.y*25.);'+
+      'vec2 l=s-vec2(585.2,413.6)-o,r=s-vec2(763.7,410.9)-o;vec4 i=vec4(0.);'+
       'if(max(abs(l.x),abs(l.y))<35.)i=texture2D(eyes,(l+vec2(40.,280.))/vec2(400.,320.));'+
       'if(max(abs(r.x),abs(r.y))<35.)i=texture2D(eyes,(r+vec2(120.,280.))/vec2(400.,320.));'+
       'c.rgb=mix(c.rgb,i.rgb,i.a*m);vec4 k=eye(s,vec2(0.));c.rgb=mix(c.rgb,k.rgb,k.a*lid);}'+
@@ -69,14 +69,14 @@
   }
   function drawHead(now,heroOn){
     if(!art||!art.ready){
-      if(portrait.complete&&portrait.naturalWidth)peeks.forEach(function(p){face(p,portrait,310,30,760,'still')});
+      if(portrait.complete&&portrait.naturalWidth)peeks.forEach(function(p){face(p,portrait,338,20,700,'still')});
       return;
     }
     if(!heroOn&&!peeks.some(function(p){return p.v.on}))return;
     if(now>blinkAt){shut=now+150;blinkAt=now+2400+Math.random()*3600}
     art.draw(now/1000,clamp((shut-now)/45,0,1));
     avatar.classList.add('live');
-    peeks.forEach(function(p){face(p,canvas,310,30,760,'')});
+    peeks.forEach(function(p){face(p,canvas,338,20,700,'')});
   }
 
   // ---- Phone in her hand: tap for another clip ----
@@ -242,7 +242,7 @@
     if(!from){var k=peeks.filter(function(q){return q.v.on})[0];if(k)from=k.c.getBoundingClientRect()}
     if(p>.12&&heroOn.on)aim={x:0,y:0};
     else if(pointer&&from&&now-lastMove<(fine?6000:1500)){
-      var cx=from.left+from.width/2,cy=from.top+from.height*(heroOn.on?.24:.5);
+      var cx=from.left+from.width/2,cy=from.top+from.height*(heroOn.on?.235:.5);
       aim={x:clamp((pointer.x-cx)/(window.innerWidth*.42),-1,1),y:clamp((pointer.y-cy)/(window.innerHeight*.5),-1,1)};
     }else{var t=now/1000;aim={x:.62*Math.sin(t*.55)*Math.abs(Math.sin(t*.21+.6)),y:.25*Math.sin(t*.37)}}
     var q=1-Math.exp(-Math.min(.05,(now-prev)/1000)*8);
