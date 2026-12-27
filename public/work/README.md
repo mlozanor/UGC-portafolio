@@ -1,7 +1,7 @@
 # Site media
 
-- `start1.jpeg`, `start2.jpeg`, `start3.jpeg`: photos in the About me phone frames (start3 is the middle
-  one).
+- `start1.jpeg`, `start2.jpeg`, `start3.jpeg`: photos in the hero phone frames (start3 is the middle
+  one, and also appears in About me).
 - `<name>.mp4` + `<name>.jpg`: 12-second silent previews of the Instagram posts in "Selected work"
   (540×960, H.264), with a cover frame shown while each loads. They play muted, on a loop, only
   while on screen.
