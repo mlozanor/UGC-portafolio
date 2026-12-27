@@ -24,6 +24,7 @@
 </nav>
 
 <header class="hero" id="top">
+  <div class="stage">
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">UGC Creator · Beauty · Lifestyle · Tech · US &amp; Colombia</p>
@@ -41,13 +42,52 @@
         <a class="btn btn-ghost" href="#work">See my work</a>
       </div>
     </div>
-    <div class="reel-stack">
-      <div class="phone p1"><div class="screen photo"><img class="shot" src="/work/start1.jpeg" alt="Mariana Lozano" width="720" height="1280"></div></div>
-      <div class="phone p2"><div class="screen photo"><img class="shot" src="/work/start3.jpeg" alt="Mariana Lozano" width="900" height="1600" fetchpriority="high"></div></div>
-      <div class="phone p3"><div class="screen photo"><img class="shot" src="/work/start2.jpeg" alt="Mariana Lozano" width="720" height="1280"></div></div>
+    <div class="avatar" id="avatar">
+      <div class="avatar-screen">
+        <img class="shot" src="/work/makeup-1.jpg" alt="">
+        <video class="shot" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <span class="avatar-paper"></span>
+      </div>
+      <img class="avatar-still" src="/avatar/mariana.webp" width="770" height="1275" fetchpriority="high" alt="3D character of Mariana with long blue hair, clear glasses and a plumeria flower, holding up a phone that plays her videos">
+      <canvas class="avatar-live" width="770" height="1275" aria-hidden="true"></canvas>
+      <span class="avatar-bubble" id="avatar-bubble" role="status"></span>
+      <button type="button" class="avatar-hit avatar-face" id="avatar-face" aria-label="Say hi to Mariana"></button>
+      <button type="button" class="avatar-hit avatar-swap" id="avatar-swap" aria-label="Show another video on the phone"></button>
     </div>
   </div>
+  <p class="scroll-cue" aria-hidden="true">Scroll to step inside</p>
+  </div>
 </header>
+
+<section class="intro" id="intro" aria-label="Introduction">
+  <div class="intro-pin">
+    <div class="wrap">
+      <p class="intro-text" id="intro-text">Hi, I'm <span class="stk stk-face"><canvas class="peek" width="160" height="160" aria-hidden="true"></canvas></span> Mariana, a <em>beauty</em> <span class="stk"><img src="/avatar/lipstick.webp" alt=""></span> and <em>lifestyle</em> <span class="stk"><img src="/avatar/camera.webp" alt=""></span> creator between the US and Colombia. My background is in <code>computer science</code> <span class="stk"><img src="/avatar/laptop.webp" alt=""></span>, so I mix real storytelling with a little <em>AI</em> <span class="stk"><img src="/avatar/sparkle.webp" alt=""></span>. I've made videos for <b>40+ brands</b> <span class="stk"><img src="/avatar/serum.webp" alt=""></span>, from K-beauty to nails <span class="stk"><img src="/avatar/polish.webp" alt=""></span> to Pokémon cards <span class="stk"><img src="/avatar/cards.webp" alt=""></span>, in English <em>y en español</em>.</p>
+    </div>
+    <p class="intro-hint" id="intro-hint" aria-hidden="true">Go on, throw them around</p>
+  </div>
+</section>
+
+<section class="showreel" id="showreel" aria-labelledby="reel-title" data-reel="jsoop,savital,kbeauty-3-step,makeup-3,ai-visuals,pokemon-1">
+  <div class="wrap">
+    <div class="reel-info">
+      <p class="eyebrow"><span>Now showing</span> <span id="reel-count">1 / 6</span></p>
+      <h2 id="reel-title">Jsoop</h2>
+      <p class="reel-fmt" id="reel-fmt">Haircare demo</p>
+      <div class="actions">
+        <a class="btn btn-ghost" id="reel-link" href="https://www.instagram.com/reel/DdRR7c0sdIy/" target="_blank" rel="noopener">Watch on Instagram</a>
+        <a class="btn btn-ghost" href="#work">See all my work</a>
+      </div>
+    </div>
+    <button type="button" class="projector" id="projector" aria-label="Project the next video"><img src="/avatar/projector.webp" alt="" width="578" height="501" loading="lazy"><span class="projector-hint">Click for the next one</span></button>
+    <div class="reel-screen" id="reel-screen">
+      <img class="shot" src="/work/jsoop.jpg" alt="" loading="lazy">
+      <video class="shot" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <span class="flash"></span><i class="tl"></i><i class="tr"></i><i class="br"></i><i class="bl"></i>
+    </div>
+  </div>
+  <canvas class="beam" id="beam" aria-hidden="true"></canvas>
+</section>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
@@ -97,7 +137,13 @@
     <div>
       <p class="eyebrow" style="margin-bottom:18px">About me</p>
       <p class="about-quote">Content that feels like a <b>friend's recommendation</b>, built with a strategist's eye.</p>
-      <div class="about-photo-wrap"><div class="phone about-photo"><div class="screen photo"><img class="shot" src="/work/start3.jpeg" alt="Mariana Lozano" width="900" height="1600" loading="lazy" decoding="async"></div></div></div>
+      <div class="about-photo-wrap">
+        <div class="reel-stack">
+          <div class="phone p1"><div class="screen photo"><img class="shot" src="/work/start1.jpeg" alt="Mariana Lozano" width="720" height="1280" loading="lazy" decoding="async"></div></div>
+          <div class="phone p2"><div class="screen photo"><img class="shot" src="/work/start3.jpeg" alt="Mariana Lozano" width="900" height="1600" loading="lazy" decoding="async"></div></div>
+          <div class="phone p3"><div class="screen photo"><img class="shot" src="/work/start2.jpeg" alt="Mariana Lozano" width="720" height="1280" loading="lazy" decoding="async"></div></div>
+        </div>
+      </div>
     </div>
     <div class="about-body">
       <p>I'm <strong>Mariana Lozano</strong>, a beauty, lifestyle, AI &amp; tech creator. I combine creativity, storytelling and digital tools to make short-form videos that look natural and relatable, so your product feels discovered rather than advertised.</p>
@@ -473,7 +519,8 @@
   <div class="wrap">
     <div>
       <p class="eyebrow" style="color:color-mix(in srgb,var(--bg) 60%,var(--ink));margin-bottom:18px">Let's create</p>
-      <h2>Have a product to <em>launch?</em></h2>
+      <div class="contact-face"><canvas class="peek" width="240" height="240" aria-hidden="true"></canvas></div>
+      <h2 class="light-up">Have a product to <em>launch?</em></h2>
       <p class="lede">I'm open to UGC briefs, agency rosters and long-term brand partnerships. Send me a note and I'll reply with ideas and a tailored quote.</p>
     </div>
     <div class="contact-side">

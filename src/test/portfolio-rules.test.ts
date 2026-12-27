@@ -99,11 +99,27 @@ describe("Portfolio rules", () => {
     for (const a of links) expect(a.getAttribute("target")).toBe("_blank");
   });
 
-  it("uses Mariana's photos in the hero and about sections", () => {
-    const hero = [...document.querySelectorAll(".reel-stack img")].map((img) => img.getAttribute("src"));
-    expect(hero).toEqual(["/work/start1.jpeg", "/work/start3.jpeg", "/work/start2.jpeg"]);
-    expect(document.querySelector(".about-photo img")?.getAttribute("src")).toBe("/work/start3.jpeg");
-    for (const src of [...hero, "/work/start3.jpeg"]) expect(existsSync(`public${src}`)).toBe(true);
+  it("shows the 3D character in the hero and Mariana's photos in the about section", () => {
+    const character = document.querySelector("#top .avatar-still");
+    expect(character?.getAttribute("src")).toBe("/avatar/mariana.webp");
+    expect(character?.getAttribute("alt")).toMatch(/Mariana/);
+    const photos = [...document.querySelectorAll("#about .reel-stack img")].map((img) => img.getAttribute("src"));
+    expect(photos).toEqual(["/work/start1.jpeg", "/work/start3.jpeg", "/work/start2.jpeg"]);
+    for (const src of photos) expect(existsSync(`public${src}`)).toBe(true);
+  });
+
+  it("ships every character, sticker and projector image", () => {
+    for (const img of document.querySelectorAll('img[src^="/avatar/"]')) expect(existsSync(`public${img.getAttribute("src")}`)).toBe(true);
+    for (const row of [0, 1, 2, 3, 4]) for (const kind of ["head", "blink"]) expect(existsSync(`public/avatar/${kind}${row}.webp`)).toBe(true);
+  });
+
+  it("projects only clips that are also in the work grid", () => {
+    const reel = document.querySelector<HTMLElement>("#showreel")?.dataset["reel"]?.split(",") ?? [];
+    expect(reel).toHaveLength(6);
+    for (const name of reel) {
+      expect(document.querySelector(`.work-card video[data-src="/work/${name}.mp4"]`), name).not.toBeNull();
+      expect(existsSync(`public/work/${name}.mp4`)).toBe(true);
+    }
   });
 
   it("offers Gmail and Outlook drafts when the email button is clicked", () => {
