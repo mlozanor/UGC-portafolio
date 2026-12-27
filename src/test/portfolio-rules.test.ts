@@ -99,7 +99,7 @@ describe("Portfolio rules", () => {
     for (const a of links) expect(a.getAttribute("target")).toBe("_blank");
   });
 
-  it("shows the 3D character in the hero and Mariana's photos in the about section", () => {
+  it("shows the avatar in the hero and Mariana's photos in the about section", () => {
     const character = document.querySelector("#top .avatar-still");
     expect(character?.getAttribute("src")).toBe("/avatar/mariana.webp");
     expect(character?.getAttribute("alt")).toMatch(/Mariana/);
@@ -110,7 +110,7 @@ describe("Portfolio rules", () => {
 
   it("ships every character, sticker and projector image", () => {
     for (const img of document.querySelectorAll('img[src^="/avatar/"]')) expect(existsSync(`public${img.getAttribute("src")}`)).toBe(true);
-    for (const row of [0, 1, 2, 3, 4]) for (const kind of ["head", "blink"]) expect(existsSync(`public/avatar/${kind}${row}.webp`)).toBe(true);
+    for (const name of ["art-head", "art-body", "art-eyes", "photo-front", "photo-kiss"]) expect(existsSync(`public/avatar/${name}.webp`)).toBe(true);
   });
 
   it("projects only clips that are also in the work grid", () => {

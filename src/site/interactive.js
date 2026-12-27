@@ -11,51 +11,87 @@
   if(!still)root.classList.add('js-stage');
   function onScreen(el,margin){var o={on:false};new IntersectionObserver(function(es){o.on=es[es.length-1].isIntersecting},{rootMargin:margin||'0px'}).observe(el);return o}
 
-  // ---- Her head: sheets of pre-rendered angles, 17 across (left to right) x 5 rows (up to down) ----
-  var COLS=17,ROWS=5,MID=2,FW=561,FH=748,FS=565,FO=2;  // one head frame in a sheet, its spacing and offset
-  var HX=41.25,HY=0,HW=701.25,HH=935;               // where that frame sits on the 770x1275 body
-  var PX=230,PY=687.5,PW=310,PH=550,PR=60;          // outer edge of the phone, always drawn from the body render
-  var BW=276,BH=136,BLINK=/*BLINK*/{'0_0':[-1,138],'0_1':[8,137],'0_10':[104,135],'0_11':[115,135],'0_12':[125,135],'0_13':[136,136],'0_14':[146,136],'0_15':[156,137],'0_16':[165,138],'0_2':[18,136],'0_3':[28,136],'0_4':[39,135],'0_5':[49,135],'0_6':[60,135],'0_7':[71,135],'0_8':[82,135],'0_9':[93,135],'1_0':[-17,159],'1_1':[-6,158],'1_10':[108,156],'1_11':[121,156],'1_12':[134,156],'1_13':[146,157],'1_14':[158,157],'1_15':[170,158],'1_16':[181,159],'1_2':[6,157],'1_3':[18,157],'1_4':[30,156],'1_5':[43,156],'1_6':[56,156],'1_7':[69,156],'1_8':[82,156],'1_9':[95,156],'2_0':[-31,185],'2_1':[-19,184],'2_10':[112,182],'2_11':[127,182],'2_12':[142,182],'2_13':[156,183],'2_14':[170,183],'2_15':[183,184],'2_16':[195,185],'2_2':[-6,183],'2_3':[8,183],'2_4':[22,182],'2_5':[37,182],'2_6':[52,182],'2_7':[67,181],'2_8':[82,181],'2_9':[97,181],'3_0':[-44,214],'3_1':[-30,214],'3_10':[116,212],'3_11':[132,212],'3_12':[148,212],'3_13':[164,213],'3_14':[179,213],'3_15':[194,214],'3_16':[208,214],'3_2':[-15,213],'3_3':[0,213],'3_4':[16,212],'3_5':[32,212],'3_6':[48,212],'3_7':[65,211],'3_8':[82,211],'3_9':[99,211],'4_0':[-53,248],'4_1':[-38,247],'4_10':[118,245],'4_11':[136,245],'4_12':[153,246],'4_13':[170,246],'4_14':[187,247],'4_15':[202,247],'4_16':[217,248],'4_2':[-23,247],'4_3':[-6,246],'4_4':[11,246],'4_5':[28,245],'4_6':[46,245],'4_7':[64,245],'4_8':[82,245],'4_9':[100,245]}/*END*/;       // closed-eye patches: [x,y] measured from 55px inside the head frame
-  var heads=[],lids=[],body=new Image(),ctx=$('.avatar-live').getContext('2d');
-  if(!ctx)return;
-  function sheet(list,name,r){
-    var im=new Image();im.decoding='async';
-    im.onload=function(){list[r]=im;last=''};im.src='/avatar/'+name+r+'.webp';
-  }
-  body.onload=function(){last='';sheet(heads,'head',MID)};body.src='/avatar/mariana.webp';
-  function loadRest(){
-    sheet(lids,'blink',MID);
-    // Phones keep to the middle row: there is no cursor to follow, and it saves about 1 MB.
-    if(fine&&!still)[1,3,0,4].forEach(function(r){sheet(heads,'head',r);sheet(lids,'blink',r)});
-  }
-  if(document.readyState==='complete')loadRest();else window.addEventListener('load',loadRest);
-
-  var look={x:0,y:0},aim={x:0,y:0},pointer=null,lastMove=-1e9,last='',blinkAt=2200,shut=0;
+  // ---- Her: the illustration is split into layers and bent live in WebGL, so she turns, looks and blinks ----
+  // LOOK 2 swaps in two cut-out pictures instead. Add ?avatar=2 to the address to see it.
+  var photo=/[?&]avatar=2\b/.test(location.search);
+  var W=1300,H=1780,canvas=$('.avatar-live'),portrait=$('.avatar-still'),art=null,kiss=null,kissUntil=0;
+  var look={x:0,y:0},lag={x:0,y:0},aim={x:0,y:0},pointer=null,lastMove=-1e9,blinkAt=2200,shut=0;
   window.addEventListener('pointermove',function(e){pointer={x:e.clientX,y:e.clientY};lastMove=performance.now()},{passive:true});
-  function row(list,r){for(var d=0;d<ROWS;d++){if(list[r-d])return r-d;if(list[r+d])return r+d}return -1}
-  function headFrame(c,x,r,col,closed){c.drawImage(heads[r],col*FS+FO,0,FW,FH,x[0],x[1],x[2],x[3]);
-    var b=closed&&lids[r]&&BLINK[r+'_'+col];
-    if(b){var k=x[2]/FW;c.drawImage(lids[r],col*BW,0,BW,BH,x[0]+(b[0]+55)*k,x[1]+b[1]*k,BW*k,BH*k)}}
   var peeks=$$('.peek').map(function(c){return {c:c,g:c.getContext('2d'),v:onScreen(c),key:''}});
-  function box(c,x,y,w,h,r){c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-  function drawHead(now,heroOn){
-    if(now>blinkAt&&!still){shut=now+130;blinkAt=now+2400+Math.random()*3600}
-    var closed=now<shut,r=row(heads,clamp(Math.round((1+look.y)/2*(ROWS-1)),0,ROWS-1));
-    if(r<0)return;
-    var col=clamp(Math.round((1+look.x)/2*(COLS-1)),0,COLS-1),key=r+'.'+col+'.'+(closed&&!!lids[r]);
-    if(heroOn&&key!==last&&body.complete&&body.naturalWidth){
-      last=key;ctx.clearRect(0,0,770,1275);
-      // body everywhere except the head area (3px overlap hides the seam), plus the phone
-      ctx.save();ctx.beginPath();ctx.rect(0,0,46,1275);ctx.rect(738,0,32,1275);ctx.rect(46,932,692,343);ctx.clip();ctx.drawImage(body,0,0);ctx.restore();
-      ctx.save();ctx.beginPath();box(ctx,PX,PY,PW,PH,PR);ctx.clip();ctx.drawImage(body,0,0);ctx.restore();
-      // head everywhere in its area except the phone
-      ctx.save();ctx.beginPath();ctx.rect(42,0,700,935);box(ctx,PX,PY,PW,PH,PR);ctx.clip('evenodd');headFrame(ctx,[HX,HY,HW,HH],r,col,closed);ctx.restore();
-      avatar.classList.add('live');
-    }
-    peeks.forEach(function(p){
-      if(!p.v.on||!p.g||p.key===key)return;p.key=key;
-      var s=p.c.width,k=s/430;p.g.clearRect(0,0,s,s);headFrame(p.g,[-82*k,-8*k,FW*k,FH*k],r,col,closed);
+  if(photo){
+    avatar.classList.add('photo');portrait.src='/avatar/photo-front.webp';portrait.width=portrait.height=1254;
+    portrait.alt='Mariana, with long blue hair, looking at the camera';
+    kiss=new Image();kiss.className='avatar-still avatar-kiss';kiss.alt='';kiss.src='/avatar/photo-kiss.webp';portrait.after(kiss);
+  }else art=paint(canvas);
+  function paint(cv){
+    var gl=still?null:cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return null;
+    var fs='precision highp float;varying vec2 p;uniform sampler2D head,body,eyes;uniform vec2 look,lag;uniform float lid,time;'+
+      'const vec2 S=vec2(1300.,1780.);'+
+      // how far a point of the picture moves when she turns: a soft egg-shaped head plus a nose, fading out down the hair
+      'vec2 bend(vec2 q){float w=1.-smoothstep(780.,1130.,q.y);vec2 a=mix(look,lag,smoothstep(560.,980.,q.y));'+
+      'vec2 e=(q-vec2(688.,470.))/vec2(440.,560.);float k=1.-dot(e,e);float z=300.*sqrt(.5*(k+sqrt(k*k+.05)))-95.;'+
+      'vec2 n=(q-vec2(684.,575.))/vec2(46.,62.);z+=46.*exp(-dot(n,n));'+
+      'float roll=a.x*.16;vec2 d=vec2((q.x-688.)*(cos(a.x)-1.)+z*sin(a.x)-(q.y-880.)*roll,z*sin(a.y)+(q.y-820.)*(cos(a.y)-1.)+(q.x-688.)*roll);'+
+      'float h=smoothstep(650.,950.,q.y)*smoothstep(120.,260.,abs(q.x-688.));d.x+=h*4.*sin(time*.9+q.y*.006);return d*w;}'+
+      'vec4 pre(vec4 c){return vec4(c.rgb*c.a,c.a);}'+
+      'vec4 eye(vec2 q,vec2 r){return texture2D(eyes,(q-vec2(480.,395.)+r)/vec2(400.,320.));}'+
+      'void main(){vec4 b=pre(texture2D(body,p/S));vec2 f=abs(p-vec2(688.,1405.))-vec2(200.,355.)+48.;'+
+      'float phone=length(max(f,0.))-48.;if(phone<-1.||p.y>1175.){gl_FragColor=b;return;}'+
+      'vec2 s=p;for(int i=0;i<9;i++)s=p-bend(s);'+
+      'vec4 c=vec4(0.);if(s.x>0.&&s.y>0.&&s.x<1300.&&s.y<1178.)c=texture2D(head,s/vec2(1300.,1180.));'+
+      'if(s.x>482.&&s.x<878.&&s.y>397.&&s.y<513.){float m=eye(s,vec2(0.,120.)).r;'+
+      'vec2 o=vec2(look.x*42.,look.y*30.);'+
+      'vec2 l=s-vec2(576.3,465.5)-o,r=s-vec2(775.,463.3)-o;vec4 i=vec4(0.);'+
+      'if(max(abs(l.x),abs(l.y))<35.)i=texture2D(eyes,(l+vec2(40.,280.))/vec2(400.,320.));'+
+      'if(max(abs(r.x),abs(r.y))<35.)i=texture2D(eyes,(r+vec2(120.,280.))/vec2(400.,320.));'+
+      'c.rgb=mix(c.rgb,i.rgb,i.a*m);vec4 k=eye(s,vec2(0.));c.rgb=mix(c.rgb,k.rgb,k.a*lid);}'+
+      'c=pre(c);gl_FragColor=c+b*(1.-c.a);}';
+    function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o}
+    var pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5)*vec2(1300.,1780.);gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){if(window.console)console.warn('Avatar shader:',gl.getProgramInfoLog(pr));return null}
+    gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    var at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+    var u={},left=3,api={ready:false,draw:function(t,lidNow){
+      gl.uniform2f(u.look,look.x*.3,look.y*.17);gl.uniform2f(u.lag,lag.x*.3,lag.y*.17);gl.uniform1f(u.lid,lidNow);gl.uniform1f(u.time,t);gl.drawArrays(gl.TRIANGLES,0,3)}};
+    ['look','lag','lid','time'].forEach(function(n){u[n]=gl.getUniformLocation(pr,n)});
+    ['head','body','eyes'].forEach(function(n,i){
+      gl.uniform1i(gl.getUniformLocation(pr,n),i);
+      var im=new Image();im.onload=function(){
+        gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+        [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(k){gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)});
+        [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(function(k){gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR)});
+        if(!--left)api.ready=true;
+      };im.src='/avatar/art-'+n+'.webp';
     });
+    // If the browser drops the drawing context, fall back to the still picture.
+    cv.addEventListener('webglcontextlost',function(){api.ready=false;avatar.classList.remove('live')});
+    return api;
+  }
+  function face(p,src,x,y,size,key){
+    if(!p.v.on||!p.g||(key&&p.key===key))return;p.key=key;var s=p.c.width;p.g.clearRect(0,0,s,s);p.g.drawImage(src,x,y,size,size,0,0,s,s);
+  }
+  function drawHead(now,heroOn){
+    if(photo){
+      // Cursor up and to the left, or a tap: the playful picture, which looks that way.
+      var up=now<kissUntil||(look.x<-.3&&look.y<.05)?1:0;
+      avatar.classList.toggle('kiss',!!up);
+      portrait.style.transform=kiss.style.transform='translate('+look.x*9+'px,'+Math.max(0,look.y*6)+'px) scale(1.015)';
+      var im=up&&kiss.complete?kiss:portrait;
+      if(im.complete&&im.naturalWidth)peeks.forEach(function(p){face(p,im,up?270:290,up?10:20,760,'p'+up)});
+      return;
+    }
+    if(!art||!art.ready){
+      if(portrait.complete&&portrait.naturalWidth)peeks.forEach(function(p){face(p,portrait,310,30,760,'still')});
+      return;
+    }
+    if(!heroOn&&!peeks.some(function(p){return p.v.on}))return;
+    if(now>blinkAt){shut=now+150;blinkAt=now+2400+Math.random()*3600}
+    art.draw(now/1000,clamp((shut-now)/45,0,1));
+    avatar.classList.add('live');
+    peeks.forEach(function(p){face(p,canvas,310,30,760,'')});
   }
 
   // ---- Phone in her hand: tap for another clip ----
@@ -68,10 +104,10 @@
     return {next:function(d){i=(i+(d||1)+clips.length)%clips.length;v.classList.remove('on');v.pause();v.removeAttribute('src');img.src='/work/'+clips[i]+'.jpg';play();return i},video:v};
   }
   var held=player($('.avatar-screen'),['makeup-1','skincare-5','devices','makeup-3','jsoop'],0);
-  $('#avatar-swap').addEventListener('click',function(){held.next();shut=performance.now()+130});
+  $('#avatar-swap').addEventListener('click',function(){held.next();shut=performance.now()+150});
   var bubble=$('#avatar-bubble'),hellos=['Hola!','Hi there!','Let\u2019s create!'],hi=0,hiT;
   $('#avatar-face').addEventListener('click',function(){
-    bubble.textContent=hellos[hi++%hellos.length];bubble.classList.add('on');shut=performance.now()+240;
+    bubble.textContent=hellos[hi++%hellos.length];bubble.classList.add('on');shut=performance.now()+190;kissUntil=performance.now()+1900;
     clearTimeout(hiT);hiT=setTimeout(function(){bubble.classList.remove('on')},1900);
   });
 
@@ -96,7 +132,7 @@
     avatar.style.transform='none';
     var s=screen.getBoundingClientRect(),g=stage.getBoundingClientRect();
     geo={x:g.left+g.width/2-(s.left+s.width/2),y:g.top+g.height/2-(s.top+s.height/2),k:Math.max(g.width/s.width,g.height/s.height)*1.12,
-      floor:g.bottom-(s.top+s.height/2),half:avatar.offsetHeight*.245};
+      floor:g.bottom-(s.top+s.height/2),half:g.bottom-(s.top+s.height/2)};
     last2=-1;
   }
   var last2=-1;
@@ -226,6 +262,7 @@
     }else{var t=now/1000;aim={x:.62*Math.sin(t*.55)*Math.abs(Math.sin(t*.21+.6)),y:.25*Math.sin(t*.37)}}
     var q=1-Math.exp(-Math.min(.05,(now-prev)/1000)*8);
     look.x+=(aim.x-look.x)*q;look.y+=(aim.y-look.y)*q;
+    var l=1-Math.exp(-Math.min(.05,(now-prev)/1000)*3.6);lag.x+=(look.x-lag.x)*l;lag.y+=(look.y-lag.y)*l;
   }
   function frame(now){
     var dt=Math.min(.033,(now-prev)/1000),p=0;
@@ -242,7 +279,7 @@
   }
   if(still){
     // Calm version: no loop, just the still portrait, a steady beam and tap-to-change clips.
-    var t=setInterval(function(){drawHead(0,true);if(heads[MID])clearInterval(t)},300);
+    drawHead(0,true);portrait.addEventListener('load',function(){drawHead(0,false)});
     peeks.forEach(function(p){new IntersectionObserver(function(){setTimeout(function(){p.key='';drawHead(0,false)},60)}).observe(p.c)});
     new IntersectionObserver(function(){drawBeam(0)}).observe(show);window.addEventListener('resize',function(){drawBeam(0)});
     return;
