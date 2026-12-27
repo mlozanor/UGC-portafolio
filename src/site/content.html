@@ -24,6 +24,7 @@
 </nav>
 
 <header class="hero" id="top">
+  <div class="stage">
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">UGC Creator · Beauty · Lifestyle · Tech · US &amp; Colombia</p>
@@ -41,13 +42,40 @@
         <a class="btn btn-ghost" href="#work">See my work</a>
       </div>
     </div>
-    <div class="reel-stack">
-      <div class="phone p1"><div class="screen photo"><img class="shot" src="/work/start1.jpeg" alt="Mariana Lozano" width="720" height="1280"></div></div>
-      <div class="phone p2"><div class="screen photo"><img class="shot" src="/work/start3.jpeg" alt="Mariana Lozano" width="900" height="1600" fetchpriority="high"></div></div>
-      <div class="phone p3"><div class="screen photo"><img class="shot" src="/work/start2.jpeg" alt="Mariana Lozano" width="720" height="1280"></div></div>
+    <div class="avatar" id="avatar">
+      <div class="avatar-screen">
+        <img class="shot" src="/work/makeup-1.jpg" alt="">
+        <video class="shot" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <span class="avatar-paper"></span>
+      </div>
+      <img class="avatar-still" src="/avatar/mariana.webp" width="1300" height="1780" fetchpriority="high" alt="Illustrated Mariana with long blue hair and a black lace top, holding up a phone that plays her videos">
+      <canvas class="avatar-live" width="1300" height="1780" aria-hidden="true"></canvas>
+      <span class="avatar-bubble" id="avatar-bubble" role="status"></span>
+      <button type="button" class="avatar-hit avatar-face" id="avatar-face" aria-label="Say hi to Mariana"></button>
+      <button type="button" class="avatar-hit avatar-swap" id="avatar-swap" aria-label="Show another video on the phone"></button>
     </div>
   </div>
+  <p class="scroll-cue" aria-hidden="true">Scroll to step inside</p>
+  </div>
 </header>
+
+<section class="intro" id="intro" aria-label="Introduction">
+  <div class="intro-pin">
+    <div class="wrap">
+      <p class="intro-text" id="intro-text">Hi, I'm <span class="stk stk-face"><canvas class="peek" width="160" height="160" aria-hidden="true"></canvas></span> Mariana, a <em>beauty</em> <span class="stk"><img src="/avatar/lipstick.webp" alt=""></span> and <em>lifestyle</em> <span class="stk"><img src="/avatar/camera.webp" alt=""></span> creator between the US and Colombia. My background is in <code>computer science</code> <span class="stk"><img src="/avatar/laptop.webp" alt=""></span>, so I mix real storytelling with a little <em>AI</em> <span class="stk"><img src="/avatar/sparkle.webp" alt=""></span>. I've made videos for <b>40+ brands</b> <span class="stk"><img src="/avatar/serum.webp" alt=""></span>, from K-beauty to nails <span class="stk"><img src="/avatar/polish.webp" alt=""></span> to Pokémon cards <span class="stk"><img src="/avatar/cards.webp" alt=""></span>, in English <em>y en español</em>.</p>
+    </div>
+    <p class="intro-hint" id="intro-hint" aria-hidden="true">Go on, throw them around</p>
+  </div>
+</section>
+
+<section class="showreel" id="showreel" aria-labelledby="reel-title">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="wall-copy">
+    <h2 id="reel-title">Made to <em>stop</em> the scroll</h2>
+    <p>Tap any video to watch it.</p>
+    <a class="btn btn-solid" href="#work">See my work</a>
+  </div>
+</section>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
@@ -59,7 +87,7 @@
 <section class="brands" id="brands" aria-labelledby="brands-h">
   <div class="wrap">
     <div class="head">
-      <h2 id="brands-h" style="font-size:clamp(1.8rem,3.6vw,2.6rem)">Brands I've <em>created</em> for</h2>
+      <h2 id="brands-h">Brands I've <em>created</em> for</h2>
       <p class="eyebrow">Beauty · Skincare · Makeup · Haircare · Nails</p>
     </div>
     <div class="brand-group">
@@ -97,7 +125,13 @@
     <div>
       <p class="eyebrow" style="margin-bottom:18px">About me</p>
       <p class="about-quote">Content that feels like a <b>friend's recommendation</b>, built with a strategist's eye.</p>
-      <div class="about-photo-wrap"><div class="phone about-photo"><div class="screen photo"><img class="shot" src="/work/start3.jpeg" alt="Mariana Lozano" width="900" height="1600" loading="lazy" decoding="async"></div></div></div>
+      <div class="about-photo-wrap">
+        <div class="reel-stack">
+          <div class="phone p1"><div class="screen photo"><img class="shot" src="/work/start1.jpeg" alt="Mariana Lozano" width="720" height="1280" loading="lazy" decoding="async"></div></div>
+          <div class="phone p2"><div class="screen photo"><img class="shot" src="/work/start3.jpeg" alt="Mariana Lozano" width="900" height="1600" loading="lazy" decoding="async"></div></div>
+          <div class="phone p3"><div class="screen photo"><img class="shot" src="/work/start2.jpeg" alt="Mariana Lozano" width="720" height="1280" loading="lazy" decoding="async"></div></div>
+        </div>
+      </div>
     </div>
     <div class="about-body">
       <p>I'm <strong>Mariana Lozano</strong>, a beauty, lifestyle, AI &amp; tech creator. I combine creativity, storytelling and digital tools to make short-form videos that look natural and relatable, so your product feels discovered rather than advertised.</p>
@@ -141,7 +175,7 @@
   </div>
 </section>
 
-<section id="beyond-beauty" class="band">
+<section id="beyond-beauty" class="tint" style="--tint:#F3E3C3">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Lifestyle, collectibles &amp; more</p>
@@ -150,8 +184,8 @@
     </div>
     <div class="niches">
       <div class="niche"><span class="k">Jewelry</span><h3>Jewelry photography</h3><p>Aesthetic product photos and close-ups that capture every detail.</p></div>
-      <div class="niche"><span class="k">Hair &amp; style</span><h3>Wig reviews &amp; try-ons</h3><p>Wig reviews and try-ons with a focus on texture, fit and styling.</p></div>
-      <div class="niche"><span class="k">Collectibles</span><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings, from the packaging to the reveal.</p></div>
+      <div class="niche" data-clip="wig-1"><span class="k">Hair &amp; style</span><h3>Wig reviews &amp; try-ons</h3><p>Wig reviews and try-ons with a focus on texture, fit and styling.</p></div>
+      <div class="niche" data-clip="pokemon-3"><span class="k">Collectibles</span><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings, from the packaging to the reveal.</p></div>
     </div>
     <div class="open-to">
       <div>
@@ -169,12 +203,14 @@
     <div class="sec-head">
       <p class="eyebrow">Selected work</p>
       <h2>Campaigns &amp; <em>content</em></h2>
-      <p class="lede">A selection of brand and product videos across beauty, lifestyle and tech. Filter by category.</p>
+      <p class="lede">A selection of brand and product videos across beauty, lifestyle and tech. Filter by category, or tap one to watch it full screen.</p>
     </div>
     <div class="work-filters" role="group" aria-label="Filter work">
       <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
       <button type="button" id="f-beauty" data-f="beauty" aria-pressed="false">Beauty &amp; hair</button>
-      <button type="button" id="f-life" data-f="life" aria-pressed="false">Lifestyle</button>
+      <button type="button" id="f-skincare" data-f="skincare" data-brand="Skincare,K-beauty" aria-pressed="false">Skincare</button>
+      <button type="button" id="f-makeup" data-f="makeup" data-brand="Makeup" aria-pressed="false">Makeup</button>
+      <button type="button" id="f-life"data-f="life" aria-pressed="false">Lifestyle</button>
       <button type="button" id="f-tech" data-f="tech" aria-pressed="false">AI &amp; tech</button>
       <button type="button" id="f-beyond" data-f="beyond" aria-pressed="false">Beyond beauty</button>
     </div>
@@ -321,7 +357,7 @@
   </div>
 </section>
 
-<section class="band" id="services">
+<section class="tint" id="services" style="--tint:#DBD0F3">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Services</p>
@@ -329,17 +365,18 @@
       <p class="lede">Every video is built around one clear message and a strong first three seconds.</p>
     </div>
     <div class="services">
-      <div class="svc"><span class="ic">U</span><h3>Unboxings</h3><p>First impressions and packaging details that build anticipation.</p></div>
-      <div class="svc"><span class="ic">T</span><h3>Tutorials &amp; routines</h3><p>Step-by-step videos that show exactly how to use the product.</p></div>
-      <div class="svc"><span class="ic">R</span><h3>Reviews &amp; testimonials</h3><p>Honest, conversational talking-head content that earns trust.</p></div>
-      <div class="svc"><span class="ic">D</span><h3>Product demonstrations</h3><p>Textures, results and before-and-afters shot up close.</p></div>
-      <div class="svc"><span class="ic">S</span><h3>Storytelling</h3><p>Problem-to-solution narratives and day-in-the-life moments.</p></div>
-      <div class="svc"><span class="ic">A</span><h3>AI-assisted visuals</h3><p>Generated scenes and concepts blended with real product footage.</p></div>
-      <div class="svc"><span class="ic">H</span><h3>Hook &amp; CTA variations</h3><p>Alternate openings and endings for paid-ad testing.</p></div>
+      <div class="svc" data-clip="makeup-1"><span class="ic">U</span><h3>Unboxings</h3><p>First impressions and packaging details that build anticipation.</p></div>
+      <div class="svc" data-clip="kbeauty-3-step"><span class="ic">T</span><h3>Tutorials &amp; routines</h3><p>Step-by-step videos that show exactly how to use the product.</p></div>
+      <div class="svc" data-clip="apps-tools"><span class="ic">R</span><h3>Reviews &amp; testimonials</h3><p>Honest, conversational talking-head content that earns trust.</p></div>
+      <div class="svc" data-clip="skincare-8"><span class="ic">D</span><h3>Product demonstrations</h3><p>Textures, results and before-and-afters shot up close.</p></div>
+      <div class="svc" data-clip="jsoop"><span class="ic">S</span><h3>Storytelling</h3><p>Problem-to-solution narratives and day-in-the-life moments.</p></div>
+      <div class="svc" data-clip="ai-visuals"><span class="ic">A</span><h3>AI-assisted visuals</h3><p>Generated scenes and concepts blended with real product footage.</p></div>
+      <div class="svc" data-clip="skincare-1"><span class="ic">H</span><h3>Hook &amp; CTA variations</h3><p>Alternate openings and endings for paid-ad testing.</p></div>
       <div class="svc"><span class="ic">P</span><h3>Product photography</h3><p>Clean, aesthetic stills for listings, ads and social posts.</p></div>
       <div class="svc"><span class="ic">J</span><h3>Jewelry photography</h3><p>Aesthetic product photos and close-ups that highlight craftsmanship and detail.</p></div>
-      <div class="svc"><span class="ic">W</span><h3>Wig reviews &amp; try-ons</h3><p>Reviews, try-ons and styling shots that show texture and fit.</p></div>
-      <div class="svc"><span class="ic">U</span><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings that capture the anticipation and reveal.</p></div>
+      <div class="svc" data-clip="wig-1"><span class="ic">W</span><h3>Wig reviews &amp; try-ons</h3><p>Reviews, try-ons and styling shots that show texture and fit.</p></div>
+      <div class="svc" data-clip="pokemon-2"><span class="ic">U</span><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings that capture the anticipation and reveal.</p></div>
+      <div class="svc"><span class="ic">?</span><h3>Something else</h3><p>Home, food, wellness, pets, gadgets or something else entirely: I'm happy to try it.</p></div>
     </div>
     <div class="voice">
       <div><span class="k">Option 1</span><h3>My own voice</h3><p>On-camera or voiceover in Spanish or English, natural and conversational.</p></div>
@@ -364,7 +401,7 @@
   </div>
 </section>
 
-<section class="band" id="packages">
+<section class="tint" id="packages" style="--tint:#F5F7FB">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Collaborations &amp; rates</p>
@@ -409,39 +446,57 @@
         <a class="btn btn-solid" href="#contact" data-topic="a long-term partnership">Explore a Long-Term Partnership</a>
       </article>
     </div>
+    <div class="builder" id="builder">
+      <div class="b-form">
+        <h3>Build your <em>package</em></h3>
+        <fieldset class="b-mode">
+          <legend>What do you need?</legend>
+          <label><input type="radio" name="b-mode" id="b-once" checked><span>One campaign</span></label>
+          <label><input type="radio" name="b-mode" id="b-monthly"><span>Every month</span></label>
+        </fieldset>
+        <div class="b-row">
+          <label for="b-count">How many videos?</label>
+          <div class="b-slide"><input type="range" id="b-count" min="1" max="8" value="3"><output id="b-number" for="b-count">3</output></div>
+        </div>
+        <div class="b-row">
+          <p id="b-styles-l">What style?</p>
+          <div class="b-pills" id="b-styles" role="group" aria-labelledby="b-styles-l"><button type="button">Unboxing</button><button type="button">Tutorial</button><button type="button">Review</button><button type="button">Product demo</button><button type="button">Storytelling</button></div>
+        </div>
+        <div class="b-row">
+          <p id="b-extras-l"><b>Additional services</b>, quoted separately based on scope and usage</p>
+          <div class="b-pills" id="b-extras" role="group" aria-labelledby="b-extras-l"><button type="button">Paid advertising usage rights</button><button type="button">TikTok Spark Ads &amp; whitelisting</button><button type="button">Raw footage</button><button type="button">Additional hook variations</button><button type="button">Product photography</button><button type="button">Rush delivery</button><button type="button">English &amp; Spanish versions</button><button type="button">AI-assisted visual concepts</button></div>
+        </div>
+      </div>
+      <div class="b-ticket">
+        <div class="b-fan" id="b-fan" aria-hidden="true"></div>
+        <ul class="b-lines" id="b-lines"></ul>
+        <p class="b-total"><span>Starting at</span> <b id="b-price">$450</b> <span id="b-unit">USD</span></p>
+        <p class="b-note" id="b-note" role="status">A starting estimate, not a final quote.</p>
+        <button type="button" class="btn btn-solid" id="b-send">Send this to Mariana</button>
+      </div>
+    </div>
     <div class="addons-block">
-      <p class="addons"><b>Additional services</b>, quoted separately based on scope and usage:</p>
-      <ul class="chips">
-        <li class="chip">Paid advertising usage rights</li>
-        <li class="chip">TikTok Spark Ads &amp; whitelisting</li>
-        <li class="chip">Raw footage</li>
-        <li class="chip">Additional hook variations</li>
-        <li class="chip">Product photography</li>
-        <li class="chip">Rush delivery</li>
-        <li class="chip">English &amp; Spanish versions</li>
-        <li class="chip">AI-assisted visual concepts</li>
-      </ul>
       <p class="fine">Usage rights are licensed for an agreed platform and period, never unlimited by default. Gifted products are a separate, case-by-case arrangement: they aren't paid work and don't guarantee content or posting unless agreed in writing.</p>
     </div>
   </div>
 </section>
 
-<section id="why">
+<section class="tint" id="why" style="--tint:#D3E5DA">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Why work with me</p>
       <h2>Authentic, <em>with</em> an edge</h2>
     </div>
     <div class="why">
-      <div><h3>Natural on camera</h3><p>Relatable delivery that reads as a real recommendation, not a script.</p></div>
-      <div><h3>Creative technology</h3><p>A CS background means I use AI tools well and know when not to.</p></div>
-      <div><h3>US &amp; Colombia</h3><p>Based in both countries, creating Spanish and English content for US and Latin American audiences.</p></div>
-      <div><h3>Brief-first</h3><p>Clear communication, on-time delivery and respect for your brand guidelines.</p></div>
+      <div><img src="/avatar/camera.webp" alt="" loading="lazy"><h3>Natural on camera</h3><p>Relatable delivery that reads as a real recommendation, not a script.</p></div>
+      <div><img src="/avatar/laptop.webp" alt="" loading="lazy"><h3>Creative technology</h3><p>A CS background means I use AI tools well and know when not to.</p></div>
+      <div><span class="art" aria-hidden="true">¡Hola! Hi!</span><h3>US &amp; Colombia</h3><p>Based in both countries, creating Spanish and English content for US and Latin American audiences.</p></div>
+      <div><img src="/avatar/sparkle.webp" alt="" loading="lazy"><h3>Brief-first</h3><p>Clear communication, on-time delivery and respect for your brand guidelines.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="socials">
+<section class="tint" id="socials" style="--tint:#F5F7FB">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Socials</p>
@@ -473,7 +528,7 @@
   <div class="wrap">
     <div>
       <p class="eyebrow" style="color:color-mix(in srgb,var(--bg) 60%,var(--ink));margin-bottom:18px">Let's create</p>
-      <h2>Have a product to <em>launch?</em></h2>
+      <h2 class="light-up">Have a product to <em>launch?</em></h2>
       <p class="lede">I'm open to UGC briefs, agency rosters and long-term brand partnerships. Send me a note and I'll reply with ideas and a tailored quote.</p>
     </div>
     <div class="contact-side">
@@ -486,6 +541,7 @@
       </div>
       <p class="toast" id="toast" role="status" aria-live="polite"></p>
     </div>
+    <div class="greeter" id="greeter" aria-hidden="true"><div class="greeter-phone"></div><canvas class="peek" width="860" height="860"></canvas><span class="greeter-bubble">Hola! Tell me about your product</span></div>
     <form class="mailbox contact-form" id="contact-form" novalidate>
       <p class="eyebrow">Send a message</p>
       <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
