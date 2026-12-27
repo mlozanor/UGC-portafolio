@@ -123,14 +123,14 @@
   // ---- Specialties: one full-screen scene each; scrolling opens the next like a lens ----
   (function(){
     var sec=$('#niches'),items=$$('#niches .niche');if(still||!items.length)return;
-    var looks=[['kbeauty-3-step','#D3E5DA'],['makeup-3','#F5D5DB'],['savital','#F3E3C3'],['','#CBDAF6','/work/start3.jpeg'],['ai-visuals','#DBD0F3'],['apps-tools','#121A2E']];
+    var looks=[['kbeauty-3-step','#294C4D'],['makeup-3','#48151F'],['savital','#A18B70'],['','#DED2BF','/work/start3.jpeg'],['ai-visuals','#142331'],['apps-tools','#111113']],light=['#A18B70','#DED2BF'];
     var box=el('div','scenes'),pin=el('div','scenes-pin'),dots=el('div','scenes-dots'),n=items.length,now=-1,on=false,busy=false;
     box.style.setProperty('--n',n);dots.setAttribute('role','group');dots.setAttribute('aria-label','Specialties');
     items.forEach(function(s,i){
       var l=looks[i%looks.length],words=el('div','scene-text'),shot=el('div','scene-shot'),im=el('img');
       words.append.apply(words,[].slice.call(s.childNodes));im.src=l[2]||'/work/'+l[0]+'.jpg';im.alt='';im.loading='lazy';shot.append(im);
       if(l[0]){var v=el('video');v.dataset.src='/work/'+l[0]+'.mp4';v.muted=v.loop=v.playsInline=true;v.preload='none';v.setAttribute('aria-hidden','true');v.addEventListener('playing',function(){v.classList.add('on')});shot.append(v)}
-      s.className='scene'+(l[1]==='#121A2E'?' night':'');s.style.background=l[1];s.append(words,shot);pin.append(s);
+      s.className='scene'+(light.indexOf(l[1])<0?' night':'');s.style.background=l[1];s.append(words,shot);pin.append(s);
       var d=button('','','Go to '+$('h3',s).textContent);d.addEventListener('click',function(){
         scrollTo({top:box.getBoundingClientRect().top+scrollY-64+(i+.1)/(n-.4)*(box.offsetHeight-pin.offsetHeight),behavior:'smooth'});
       });dots.append(d);
@@ -337,7 +337,7 @@
   // ---- Services: a list of huge titles; the phone beside it plays an example of the open one ----
   (function(){
     var rows=$$('.svc'),box=$('.services'),wide=window.matchMedia?matchMedia('(min-width:861px)'):{matches:true};if(!rows.length)return;
-    var list=el('div','svc-list'),side=el('div','svc-side'),shot=el('div','svc-shot'),open=-1,seen=-1,tints=['#DBD0F3','#F5D5DB','#D3E5DA','#CBDAF6','#F3E3C3'];
+    var list=el('div','svc-list'),side=el('div','svc-side'),shot=el('div','svc-shot'),open=-1,seen=-1,tints=['#294C4D','#48151F','#142331'];
     side.append(shot);
     rows.forEach(function(r,i){
       var h=$('h3',r),name=h.textContent,b=button('svc-name',name),body=el('div','svc-body'),inner=el('div'),ask=button('btn btn-solid','Ask me about this');
