@@ -1,502 +1,60 @@
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
-  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
-  <symbol id="i-amz" viewBox="0 0 24 24"><path fill="currentColor" d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></symbol>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="currentColor"></path></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"></path></symbol>
+<symbol id="i-amz" viewBox="0 0 24 24"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z" fill="currentColor"></path></symbol>
 </svg>
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="mono" href="#top">Mariana <span>Lozano</span></a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#packages">Rates</a></li>
-    </ul>
-    <div class="nav-end">
-      <div class="nav-social">
-        <a href="https://www.tiktok.com/@nefaitari" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg></a>
-        <a href="https://www.instagram.com/marianalozanox/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a>
-        <a href="https://a.co/d/0dWYD6FR" target="_blank" rel="noopener" aria-label="Amazon storefront"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-amz"/></svg></a>
-      </div>
-      <a class="btn btn-solid" href="#contact">Work with me</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="eyebrow">UGC Creator · Beauty · Lifestyle · Tech · US &amp; Colombia</p>
-      <h1>Mariana <span class="last">Lozano</span></h1>
-      <p class="tag">Authentic beauty and lifestyle stories, made sharper with creative technology.</p>
-      <div class="chips" aria-label="Specialties">
-        <span class="chip">K-beauty &amp; skincare</span>
-        <span class="chip">Makeup &amp; haircare</span>
-        <span class="chip">Jewelry &amp; accessories</span>
-        <span class="chip">AI-assisted visuals</span>
-        <span class="chip">Apps &amp; digital products</span>
-      </div>
-      <div class="actions">
-        <a class="btn btn-solid" href="#contact">Start a project</a>
-        <a class="btn btn-ghost" href="#work">See my work</a>
-      </div>
-    </div>
-    <div class="reel-stack">
-      <div class="phone p1"><div class="screen photo"><img class="shot" src="/work/start1.jpeg" alt="Mariana Lozano" width="720" height="1280"></div></div>
-      <div class="phone p2"><div class="screen photo"><img class="shot" src="/work/start3.jpeg" alt="Mariana Lozano" width="900" height="1600" fetchpriority="high"></div></div>
-      <div class="phone p3"><div class="screen photo"><img class="shot" src="/work/start2.jpeg" alt="Mariana Lozano" width="720" height="1280"></div></div>
-    </div>
-  </div>
-</header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Unboxings</span><span>Tutorials</span><span>Honest reviews</span><span>Product demos</span><span>Get ready with me</span><span>Storytelling</span><span>AI voiceovers</span><span>Hook variations</span>
-    <span>Unboxings</span><span>Tutorials</span><span>Honest reviews</span><span>Product demos</span><span>Get ready with me</span><span>Storytelling</span><span>AI voiceovers</span><span>Hook variations</span>
-  </div>
-</div>
-
-<section class="brands" id="brands" aria-labelledby="brands-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="brands-h" style="font-size:clamp(1.8rem,3.6vw,2.6rem)">Brands I've <em>created</em> for</h2>
-      <p class="eyebrow">Beauty · Skincare · Makeup · Haircare · Nails</p>
-    </div>
-    <div class="brand-group">
-      <h3>K-beauty &amp; skincare</h3>
-      <ul class="brand-list">
-        <li>Skin Seoul</li><li>mixsoon</li><li>Goodal</li><li>La Roche-Posay</li>
-        <li>VT Cosmetics</li><li>iUNIK</li><li>B:Lab</li><li>Anua</li>
-        <li>Maxclinic</li><li>The Plant Base</li><li>Ooznary</li><li>VIDIVICI</li>
-        <li>AIPPO</li><li>Round Lab</li><li>Keenoniks</li><li>V-Thera</li>
-        <li>MDP</li><li>FRUDIA</li><li>coxir</li><li>Mediheal</li>
-        <li>ILSO</li><li>Barle</li><li>Dr. Melaxin</li><li>Menokin</li>
-        <li>Medicube</li><li>Thank You Farmer</li>
-      </ul>
-    </div>
-    <div class="brand-group">
-      <h3>Makeup &amp; nails</h3>
-      <ul class="brand-list">
-        <li>Kaja</li><li>VOGUE</li><li>Morphe</li><li>Gentle Colors</li>
-        <li>Charlotte Tilbury</li><li>Revolution Beauty</li><li>Unleashia</li>
-      </ul>
-    </div>
-    <div class="brand-group">
-      <h3>Haircare &amp; personal care</h3>
-      <ul class="brand-list"><li>Savital</li><li>Dove</li><li>JSOOP</li></ul>
-    </div>
-    <div class="brand-group">
-      <h3>Beauty retailers &amp; platforms</h3>
-      <ul class="brand-list"><li>YesStyle</li><li>PinkyParadise</li><li>Hwahae Global</li><li>Skin Seoul</li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="about band" id="about">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow" style="margin-bottom:18px">About me</p>
-      <p class="about-quote">Content that feels like a <b>friend's recommendation</b>, built with a strategist's eye.</p>
-      <div class="about-photo-wrap"><div class="phone about-photo"><div class="screen photo"><img class="shot" src="/work/start3.jpeg" alt="Mariana Lozano" width="900" height="1600" loading="lazy" decoding="async"></div></div></div>
-    </div>
-    <div class="about-body">
-      <p>I'm <strong>Mariana Lozano</strong>, a beauty, lifestyle, AI &amp; tech creator. I combine creativity, storytelling and digital tools to make short-form videos that look natural and relatable, so your product feels discovered rather than advertised.</p>
-      <p>My content helps audiences discover products, understand how they fit into everyday life, and connect with brands through relatable experiences, visual storytelling and genuine enthusiasm.</p>
-      <p>My background is in computer science, which shapes how I work. I use <strong>AI-assisted tools</strong> for voiceovers, visuals and editing where they help the brief, and I keep the final result human. Nothing should look obviously generated.</p>
-      <p>I've created content for <strong>40+ brands</strong>, including <strong>La Roche-Posay</strong>, <strong>Charlotte Tilbury</strong>, <strong>Dove</strong>, <strong>Medicube</strong>, <strong>Anua</strong> and <strong>Round Lab</strong>, across beauty, skincare, haircare and lifestyle, plus haircare content for <strong>JSOOP</strong> and <strong>Savital</strong> in Colombia.</p>
-      <div class="approach">
-        <p class="eyebrow">My creative approach</p>
-        <ul>
-          <li><b>Natural</b> Relatable and personality-driven, never overly scripted.</li>
-          <li><b>Visual</b> Careful lighting, close-ups, product details and editing.</li>
-          <li><b>Adaptable</b> Talking to camera, voiceover, text-led, tutorial and lifestyle formats.</li>
-          <li><b>Voice options</b> My own voice, AI voiceover, captions or a mix, depending on the project.</li>
-          <li><b>Brief-led</b> Guided by your requirements, audience, campaign goals and preferred tone.</li>
-        </ul>
-      </div>
-      <dl class="facts">
-        <div><dt>Based in</dt><dd>United States &amp; Colombia</dd></div>
-        <div><dt>Languages</dt><dd>Spanish &amp; English</dd></div>
-        <div><dt>Formats</dt><dd>9:16 · 4:5 · 1:1 · raw footage</dd></div>
-        <div><dt>Platforms</dt><dd>TikTok · Reels · paid ads</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section id="niches">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Specialties</p>
-      <h2>Where I do my <em>best</em> work</h2>
-    </div>
-    <div class="niches">
-      <div class="niche"><span class="k">Skincare</span><h3>K-beauty &amp; skincare</h3><p>Routines, textures, ingredient explainers and before-and-after stories for toners, serums, sunscreens and masks.</p></div>
-      <div class="niche"><span class="k">Beauty</span><h3>Makeup &amp; haircare</h3><p>Application close-ups, wash-day demos, styling results and swatches that show the product honestly.</p></div>
-      <div class="niche"><span class="k">Self-care</span><h3>Personal care</h3><p>Body care, fragrance and everyday rituals framed as calm, aspirational moments.</p></div>
-      <div class="niche"><span class="k">Lifestyle</span><h3>Fashion &amp; accessories</h3><p>Jewelry, bags and outfit details shot with soft light and macro focus so the craftsmanship shows.</p></div>
-      <div class="niche"><span class="k">Creative tech</span><h3>AI-assisted content</h3><p>AI voiceovers, generated backdrops and visual concepts blended with real footage for scroll-stopping results.</p></div>
-      <div class="niche"><span class="k">Digital</span><h3>Apps &amp; digital products</h3><p>Screen-recorded walkthroughs, feature demos and problem-to-solution stories for apps and tools.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="beyond-beauty" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Lifestyle, collectibles &amp; more</p>
-      <h2>Beyond <em>beauty</em></h2>
-      <p class="lede">Some of my favorite projects sit outside beauty. I enjoy stepping out of my comfort zone to try, review and promote products I haven't featured before.</p>
-    </div>
-    <div class="niches">
-      <div class="niche"><span class="k">Jewelry</span><h3>Jewelry photography</h3><p>Aesthetic product photos and close-ups that capture every detail.</p></div>
-      <div class="niche"><span class="k">Hair &amp; style</span><h3>Wig reviews &amp; try-ons</h3><p>Wig reviews and try-ons with a focus on texture, fit and styling.</p></div>
-      <div class="niche"><span class="k">Collectibles</span><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings, from the packaging to the reveal.</p></div>
-    </div>
-    <div class="open-to">
-      <div>
-        <span class="k">Open to new categories</span>
-        <h3>Got a product outside my usual niches?</h3>
-        <p>Home, food, wellness, pets, gadgets or something else entirely: I'm happy to try it, get to know it, and find an honest, creative way to show it to your audience.</p>
-      </div>
-      <a class="btn btn-ghost" href="#contact">Pitch me your product</a>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Selected work</p>
-      <h2>Campaigns &amp; <em>content</em></h2>
-      <p class="lede">A selection of brand and product videos across beauty, lifestyle and tech. Filter by category.</p>
-    </div>
-    <div class="work-filters" role="group" aria-label="Filter work">
-      <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
-      <button type="button" id="f-beauty" data-f="beauty" aria-pressed="false">Beauty &amp; hair</button>
-      <button type="button" id="f-life" data-f="life" aria-pressed="false">Lifestyle</button>
-      <button type="button" id="f-tech" data-f="tech" aria-pressed="false">AI &amp; tech</button>
-      <button type="button" id="f-beyond" data-f="beyond" aria-pressed="false">Beyond beauty</button>
-    </div>
-    <div class="work-grid">
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DdRR7c0sdIy/" target="_blank" rel="noopener" aria-label="Jsoop, Haircare demo. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/jsoop.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/jsoop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="feature-tag">Brand work</span><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Jsoop</p><p class="fmt">Haircare demo</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DUOhDr1AI8x/" target="_blank" rel="noopener" aria-label="Savital, Haircare routine. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/savital.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/savital.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="feature-tag">Brand work</span><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Savital</p><p class="fmt">Haircare routine</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DdhkKAAg2oq/" target="_blank" rel="noopener" aria-label="K-beauty, 3-step skincare routine. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/kbeauty-3-step.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/kbeauty-3-step.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">K-beauty</p><p class="fmt">3-step skincare routine</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DWm5kIxgGEM/" target="_blank" rel="noopener" aria-label="Makeup, Makeup look. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/makeup-1.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/makeup-1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Makeup</p><p class="fmt">Makeup look</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DR2mElDD_Z3/" target="_blank" rel="noopener" aria-label="Nail polish, Nails · swatch. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/nail-polish.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/nail-polish.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Nail polish</p><p class="fmt">Nails · swatch</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DdUiCYIAXql/" target="_blank" rel="noopener" aria-label="Skincare, Skincare content. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/skincare-1.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/skincare-1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Skincare</p><p class="fmt">Skincare content</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/Ddw2UPyA2aJ/" target="_blank" rel="noopener" aria-label="Skincare, Skincare content. Watch on Instagram">
-          <div class="phone"><div class="screen" data-embed="https://www.instagram.com/reel/Ddw2UPyA2aJ/embed/"><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Skincare</p><p class="fmt">Skincare content</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DeNK5fJg-8i/" target="_blank" rel="noopener" aria-label="Skincare, Skincare content. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/skincare-3.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/skincare-3.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Skincare</p><p class="fmt">Skincare content</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DezoiZaNyIS/" target="_blank" rel="noopener" aria-label="Skincare, Skincare content. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/skincare-4.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/skincare-4.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Skincare</p><p class="fmt">Skincare content</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/De2Y1UWAPDi/" target="_blank" rel="noopener" aria-label="Skincare, Skincare content. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/skincare-5.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/skincare-5.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Skincare</p><p class="fmt">Skincare content</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DWZN3grALKA/" target="_blank" rel="noopener" aria-label="Skincare, Skincare content. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/skincare-6.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/skincare-6.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Skincare</p><p class="fmt">Skincare content</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DZlUpgSg1i_/" target="_blank" rel="noopener" aria-label="Skincare, Skincare content. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/skincare-7.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/skincare-7.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Skincare</p><p class="fmt">Skincare content</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/Db6jxGggUT4/" target="_blank" rel="noopener" aria-label="Skincare, Skincare content. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/skincare-8.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/skincare-8.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Skincare</p><p class="fmt">Skincare content</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DZilVfTPzxM/" target="_blank" rel="noopener" aria-label="Makeup, Makeup look. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/makeup-2.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/makeup-2.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Makeup</p><p class="fmt">Makeup look</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DZilb8zvEbK/" target="_blank" rel="noopener" aria-label="Makeup, Makeup look. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/makeup-3.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/makeup-3.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Makeup</p><p class="fmt">Makeup look</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beauty">
-        <a class="work-link" href="https://www.instagram.com/reel/DMQtQ13OX3G/" target="_blank" rel="noopener" aria-label="Wigs, Review & try-on. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/wig-1.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/wig-1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Wigs</p><p class="fmt">Review &amp; try-on</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="life">
-        <a class="work-link" href="https://www.instagram.com/p/Dehm2AWFM3d/" target="_blank" rel="noopener" aria-label="Jewelry, Product post. Watch on Instagram">
-          <div class="phone"><div class="screen" data-embed="https://www.instagram.com/p/Dehm2AWFM3d/embed/"><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Jewelry</p><p class="fmt">Product post</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="tech">
-        <a class="work-link" href="https://www.instagram.com/reel/DdSTKc5AB1T/" target="_blank" rel="noopener" aria-label="AI-assisted visuals, AI concept video. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/ai-visuals.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/ai-visuals.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">AI-assisted visuals</p><p class="fmt">AI concept video</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="tech">
-        <a class="work-link" href="https://www.instagram.com/reel/DecRYiQAN86/" target="_blank" rel="noopener" aria-label="Apps & tools, App walkthrough. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/apps-tools.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/apps-tools.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Apps &amp; tools</p><p class="fmt">App walkthrough</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="tech">
-        <a class="work-link" href="https://www.instagram.com/reel/Dcbf1IUAwZt/" target="_blank" rel="noopener" aria-label="Devices, Device demo. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/devices.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/devices.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Devices</p><p class="fmt">Device demo</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beyond">
-        <a class="work-link" href="https://www.instagram.com/reel/DMIvf4lOOSR/" target="_blank" rel="noopener" aria-label="Pokémon, Card-pack unboxing. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/pokemon-1.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/pokemon-1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Pokémon</p><p class="fmt">Card-pack unboxing</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beyond">
-        <a class="work-link" href="https://www.instagram.com/reel/DM0tGuVO2dW/" target="_blank" rel="noopener" aria-label="Pokémon, Card-pack unboxing. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/pokemon-2.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/pokemon-2.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Pokémon</p><p class="fmt">Card-pack unboxing</p></div>
-        </a>
-      </article>
-      <article class="work-card" data-c="beyond">
-        <a class="work-link" href="https://www.instagram.com/reel/DNRDh2COKF1/" target="_blank" rel="noopener" aria-label="Pokémon, Card-pack unboxing. Watch on Instagram">
-          <div class="phone"><div class="screen"><img class="poster" src="/work/pokemon-3.jpg" alt="" loading="lazy" decoding="async"><video class="clip" data-src="/work/pokemon-3.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ig-tag">Watch on Instagram</span></div></div>
-          <div class="meta"><p class="brand">Pokémon</p><p class="fmt">Card-pack unboxing</p></div>
-        </a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Services</p>
-      <h2>What I <em>create</em> for brands</h2>
-      <p class="lede">Every video is built around one clear message and a strong first three seconds.</p>
-    </div>
-    <div class="services">
-      <div class="svc"><span class="ic">U</span><h3>Unboxings</h3><p>First impressions and packaging details that build anticipation.</p></div>
-      <div class="svc"><span class="ic">T</span><h3>Tutorials &amp; routines</h3><p>Step-by-step videos that show exactly how to use the product.</p></div>
-      <div class="svc"><span class="ic">R</span><h3>Reviews &amp; testimonials</h3><p>Honest, conversational talking-head content that earns trust.</p></div>
-      <div class="svc"><span class="ic">D</span><h3>Product demonstrations</h3><p>Textures, results and before-and-afters shot up close.</p></div>
-      <div class="svc"><span class="ic">S</span><h3>Storytelling</h3><p>Problem-to-solution narratives and day-in-the-life moments.</p></div>
-      <div class="svc"><span class="ic">A</span><h3>AI-assisted visuals</h3><p>Generated scenes and concepts blended with real product footage.</p></div>
-      <div class="svc"><span class="ic">H</span><h3>Hook &amp; CTA variations</h3><p>Alternate openings and endings for paid-ad testing.</p></div>
-      <div class="svc"><span class="ic">P</span><h3>Product photography</h3><p>Clean, aesthetic stills for listings, ads and social posts.</p></div>
-      <div class="svc"><span class="ic">J</span><h3>Jewelry photography</h3><p>Aesthetic product photos and close-ups that highlight craftsmanship and detail.</p></div>
-      <div class="svc"><span class="ic">W</span><h3>Wig reviews &amp; try-ons</h3><p>Reviews, try-ons and styling shots that show texture and fit.</p></div>
-      <div class="svc"><span class="ic">U</span><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings that capture the anticipation and reveal.</p></div>
-    </div>
-    <div class="voice">
-      <div><span class="k">Option 1</span><h3>My own voice</h3><p>On-camera or voiceover in Spanish or English, natural and conversational.</p></div>
-      <div><span class="k">Option 2</span><h3>AI voiceover</h3><p>Polished narration for product-focused edits, chosen to sound warm and human.</p></div>
-      <div><span class="k">Option 3</span><h3>Captions only</h3><p>Faceless, text-led edits with on-screen captions and music.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">How we work together</p>
-      <h2>From brief to <em>delivery</em></h2>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Brief</h3><p>You share the product, goals, key messages and any do's and don'ts.</p></div>
-      <div class="step"><span class="n">2</span><h3>Concept</h3><p>I send hooks, a short script outline and the visual direction for approval.</p></div>
-      <div class="step"><span class="n">3</span><h3>Create</h3><p>I film, edit, caption and add voiceover or AI visuals as agreed.</p></div>
-      <div class="step"><span class="n">4</span><h3>Deliver</h3><p>Final files in your formats, with a round of revisions included.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="packages">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Collaborations &amp; rates</p>
-      <h2>Ways to <em>collaborate</em></h2>
-      <p class="lede">Every brand is different, so every collaboration is flexible. The rates below are starting points in USD, and I'll send a tailored quote once I understand your goals. I especially love building genuine, ongoing relationships with the brands I create for.</p>
-    </div>
-    <div class="pkgs rates">
-      <article class="pkg">
-        <p class="eyebrow">Campaign content</p>
-        <h3>Paid Partnerships</h3>
-        <p class="tagline">UGC content created around your campaign goals</p>
-        <p class="price"><span class="from">Starting at</span> <b>$150</b> <span class="unit">USD per video</span></p>
-        <p class="desc">“Creative, relatable content tailored to your brand, audience, and campaign objectives.”</p>
-        <ul>
-          <li>15–60 second edited UGC videos</li>
-          <li>Product demonstrations, tutorials, unboxings and reviews</li>
-          <li>Talking-to-camera videos or voiceovers</li>
-          <li>Captions and editing</li>
-          <li>Own voice or AI voiceover when appropriate</li>
-          <li>One round of revisions</li>
-        </ul>
-        <p class="extra"><b>Campaign bundles</b> starting at <b>$400 USD</b></p>
-        <p class="note">Final quotes depend on the number of deliverables, video complexity, hooks, photos, revisions, timeline and intended usage. Paid advertising rights, raw footage, posting on my accounts and whitelisting aren't included in the base price unless agreed in writing.</p>
-        <a class="btn btn-solid" href="#contact" data-topic="a paid partnership (campaign quote)">Request a Campaign Quote</a>
-      </article>
-      <article class="pkg hl">
-        <p class="eyebrow">Ongoing collaboration</p>
-        <h3>Long-Term Partnerships</h3>
-        <p class="tagline">Consistent creative support for growing brands</p>
-        <p class="price"><span class="from">Monthly partnerships starting at</span> <b>$650</b> <span class="unit">USD per month</span></p>
-        <p class="desc">“I love building ongoing creative relationships with brands, creating consistent content, and developing ideas that evolve with each campaign.”</p>
-        <ul>
-          <li>Recurring monthly UGC content</li>
-          <li>Product launches and seasonal campaigns</li>
-          <li>Ongoing product storytelling</li>
-          <li>Creative concept development</li>
-          <li>Consistent visual style</li>
-          <li>Deliverables tailored to your content calendar</li>
-        </ul>
-        <p class="extra">Example starting package: <b>4 standard videos per month</b>, with the final scope agreed together.</p>
-        <p class="note">Additional deliverables, paid usage, whitelisting, exclusivity and raw footage may cost extra.</p>
-        <a class="btn btn-solid" href="#contact" data-topic="a long-term partnership">Explore a Long-Term Partnership</a>
-      </article>
-    </div>
-    <div class="addons-block">
-      <p class="addons"><b>Additional services</b>, quoted separately based on scope and usage:</p>
-      <ul class="chips">
-        <li class="chip">Paid advertising usage rights</li>
-        <li class="chip">TikTok Spark Ads &amp; whitelisting</li>
-        <li class="chip">Raw footage</li>
-        <li class="chip">Additional hook variations</li>
-        <li class="chip">Product photography</li>
-        <li class="chip">Rush delivery</li>
-        <li class="chip">English &amp; Spanish versions</li>
-        <li class="chip">AI-assisted visual concepts</li>
-      </ul>
-      <p class="fine">Usage rights are licensed for an agreed platform and period, never unlimited by default. Gifted products are a separate, case-by-case arrangement: they aren't paid work and don't guarantee content or posting unless agreed in writing.</p>
-    </div>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Why work with me</p>
-      <h2>Authentic, <em>with</em> an edge</h2>
-    </div>
-    <div class="why">
-      <div><h3>Natural on camera</h3><p>Relatable delivery that reads as a real recommendation, not a script.</p></div>
-      <div><h3>Creative technology</h3><p>A CS background means I use AI tools well and know when not to.</p></div>
-      <div><h3>US &amp; Colombia</h3><p>Based in both countries, creating Spanish and English content for US and Latin American audiences.</p></div>
-      <div><h3>Brief-first</h3><p>Clear communication, on-time delivery and respect for your brand guidelines.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="socials">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Socials</p>
-      <h2>Find me <em>online</em></h2>
-      <p class="lede">See more of my content, day to day, and the products I recommend.</p>
-    </div>
-    <div class="socials">
-      <a class="social" href="https://www.instagram.com/marianalozanox/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><span class="social-name">Instagram</span><span class="social-handle">@marianalozanox</span><span class="social-blurb">Reels, reviews and routines.</span></a>
-      <a class="social" href="https://www.tiktok.com/@nefaitari" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg><span class="social-name">TikTok</span><span class="social-handle">@nefaitari</span><span class="social-blurb">Short-form videos and trends.</span></a>
-      <a class="social" href="https://a.co/d/0dWYD6FR" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-amz"/></svg><span class="social-name">Amazon Storefront</span><span class="social-handle">Shop my favorites</span><span class="social-blurb">Products I use and recommend.</span></a>
-    </div>
-    <div class="ambassador">
-      <div class="ambassador-head">
-        <h3>Ambassador links</h3>
-        <p>Brands I represent as an ambassador. I may earn rewards when you shop or sign up through these links.</p>
-      </div>
-      <div class="amb-links">
-        <a class="amb" href="https://medicube-pro.com/invite/3wMywyBJ" target="_blank" rel="noopener sponsored"><span class="amb-name">Medicube Pro</span><span class="amb-label">Invite link ↗</span></a>
-        <a class="amb" href="https://community.morphe.com/s/mariana.lozano" target="_blank" rel="noopener sponsored"><span class="amb-name">Morphe Brushes</span><span class="amb-label">My Morphe page ↗</span></a>
-        <a class="amb" href="https://community.maccosmetics.com/s/mariana.lozano" target="_blank" rel="noopener sponsored"><span class="amb-name">MAC Cosmetics</span><span class="amb-label">My MAC page ↗</span></a>
-        <a class="amb" href="https://ystyle.co/xVzDe" target="_blank" rel="noopener sponsored"><span class="amb-name">YesStyle</span><span class="amb-label">Shop with my link ↗</span></a>
-        <a class="amb" href="https://friends.charlottetilbury.com/a/nefaitari" target="_blank" rel="noopener sponsored"><span class="amb-name">Charlotte Tilbury</span><span class="amb-label">Shop with my link ↗</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow" style="color:color-mix(in srgb,var(--bg) 60%,var(--ink));margin-bottom:18px">Let's create</p>
-      <h2>Have a product to <em>launch?</em></h2>
-      <p class="lede">I'm open to UGC briefs, agency rosters and long-term brand partnerships. Send me a note and I'll reply with ideas and a tailored quote.</p>
-    </div>
-    <div class="contact-side">
-    <div class="mailbox">
-      <p class="eyebrow">Email</p>
-      <p class="addr" id="addr">marilozanoron@gmail.com</p>
-      <div class="row">
-        <button type="button" class="btn btn-solid" id="copy">Copy email</button>
-        <a class="btn btn-ghost" id="mailto" href="mailto:marilozanoron@gmail.com?subject=UGC%20collaboration">Open email app</a>
-      </div>
-      <p class="toast" id="toast" role="status" aria-live="polite"></p>
-    </div>
-    <form class="mailbox contact-form" id="contact-form" novalidate>
-      <p class="eyebrow">Send a message</p>
-      <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="cf-brand">Brand or company <span>(optional)</span></label><input id="cf-brand" name="brand" autocomplete="organization"></div>
-      <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required placeholder="Brand and product, type of content, usage (organic or paid) and timeline"></textarea></div>
-      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn btn-solid">Send message</button>
-      <p class="toast form-status" id="form-status" role="status" aria-live="polite"></p>
-    </form>
-    </div>
-  </div>
-</section>
-<footer><div class="wrap"><span>© 2026 Mariana Lozano · UGC Creator</span><span>Beauty · Lifestyle · Creative Tech</span></div></footer>
+<canvas aria-hidden="true" id="lake"></canvas>
+<header class="nav"><a class="name mono" href="#top">Mariana Lozano</a><nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#packages">Rates</a></nav><div class="end"><div class="nav-social"><a aria-label="TikTok" class="i" href="https://www.tiktok.com/@nefaitari" rel="noopener" target="_blank"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-tt"></use></svg></a><a aria-label="Instagram" class="i" href="https://www.instagram.com/marianalozanox/" rel="noopener" target="_blank"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-ig"></use></svg></a><a aria-label="Amazon storefront" class="i" href="https://a.co/d/0dWYD6FR" rel="noopener" target="_blank"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-amz"></use></svg></a></div><a class="b small" href="#contact">Work with me</a><details><summary>Menu</summary><div><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#packages">Rates</a></div></details></div></header>
+<main>
+<section data-view="" id="top"><div class="hero"><h1 class="sr">Mariana Lozano</h1>
+<div class="intro"><div><p class="eb">UGC Creator · Beauty · Lifestyle · Tech · US &amp; Colombia</p><p class="tagline">Authentic beauty and lifestyle stories, made sharper with creative technology.</p><ul aria-label="Specialties" class="chips"><li>K-beauty &amp; skincare</li><li>Makeup &amp; haircare</li><li>Jewelry &amp; accessories</li><li>AI-assisted visuals</li><li>Apps &amp; digital products</li></ul></div><p class="acts"><a class="b" href="#contact">Start a project</a><a class="b line" href="#work">See my work</a></p></div>
+</div></section>
+<section aria-label="What I make" data-veil="0,0" data-view="" id="marquee"><ul class="sr"><li>Unboxings</li><li>Tutorials</li><li>Honest reviews</li><li>Product demos</li><li>Get ready with me</li><li>Storytelling</li><li>AI voiceovers</li><li>Hook variations</li></ul></section>
+<div class="rest">
+<section id="brands"><div class="w"><div class="hd"><h2>Brands I've <em>created</em> for</h2><p class="eb">Beauty · Skincare · Makeup · Haircare · Nails</p></div><div class="bg"><h3>K-beauty &amp; skincare</h3><ul><li>Skin Seoul</li> <li>mixsoon</li> <li>Goodal</li> <li>La Roche-Posay</li> <li>VT Cosmetics</li> <li>iUNIK</li> <li>B:Lab</li> <li>Anua</li> <li>Maxclinic</li> <li>The Plant Base</li> <li>Ooznary</li> <li>VIDIVICI</li> <li>AIPPO</li> <li>Round Lab</li> <li>Keenoniks</li> <li>V-Thera</li> <li>MDP</li> <li>FRUDIA</li> <li>coxir</li> <li>Mediheal</li> <li>ILSO</li> <li>Barle</li> <li>Dr. Melaxin</li> <li>Menokin</li> <li>Medicube</li> <li>Thank You Farmer</li></ul></div><div class="bg"><h3>Makeup &amp; nails</h3><ul><li>Kaja</li> <li>VOGUE</li> <li>Morphe</li> <li>Gentle Colors</li> <li>Charlotte Tilbury</li> <li>Revolution Beauty</li> <li>Unleashia</li></ul></div><div class="bg"><h3>Haircare &amp; personal care</h3><ul><li>Savital</li> <li>Dove</li> <li>JSOOP</li></ul></div><div class="bg"><h3>Beauty retailers &amp; platforms</h3><ul><li>YesStyle</li> <li>PinkyParadise</li> <li>Hwahae Global</li> <li>Skin Seoul</li></ul></div></div></section>
+<section id="about"><div class="w duo"><div class="fan"><div><img alt="Mariana Lozano" height="1280" loading="lazy" src="/work/start1.jpeg" width="720"/></div><div><img alt="Mariana Lozano" height="1280" loading="lazy" src="/work/start3.jpeg" width="720"/></div><div><img alt="Mariana Lozano" height="1280" loading="lazy" src="/work/start2.jpeg" width="720"/></div></div><div><p class="eb">About me</p><p class="quote">Content that feels like a <b>friend's recommendation</b>, built with a strategist's eye.</p><div class="bio"><p>I'm <strong>Mariana Lozano</strong>, a beauty, lifestyle, AI &amp; tech creator. I combine creativity, storytelling and digital tools to make short-form videos that look natural and relatable, so your product feels discovered rather than advertised.</p><p>My content helps audiences discover products, understand how they fit into everyday life, and connect with brands through relatable experiences, visual storytelling and genuine enthusiasm.</p><p>My background is in computer science, which shapes how I work. I use <strong>AI-assisted tools</strong> for voiceovers, visuals and editing where they help the brief, and I keep the final result human. Nothing should look obviously generated.</p><p>I've created content for <strong>40+ brands</strong>, including <strong>La Roche-Posay</strong>, <strong>Charlotte Tilbury</strong>, <strong>Dove</strong>, <strong>Medicube</strong>, <strong>Anua</strong> and <strong>Round Lab</strong>, across beauty, skincare, haircare and lifestyle, plus haircare content for <strong>JSOOP</strong> and <strong>Savital</strong> in Colombia.</p></div><h3 class="sub">My creative approach</h3><ul class="appr"><li><b>Natural</b> Relatable and personality-driven, never overly scripted.</li><li><b>Visual</b> Careful lighting, close-ups, product details and editing.</li><li><b>Adaptable</b> Talking to camera, voiceover, text-led, tutorial and lifestyle formats.</li><li><b>Voice options</b> My own voice, AI voiceover, captions or a mix, depending on the project.</li><li><b>Brief-led</b> Guided by your requirements, audience, campaign goals and preferred tone.</li></ul><dl class="facts"><div><dt>Based in</dt><dd>United States &amp; Colombia</dd></div><div><dt>Languages</dt><dd>Spanish &amp; English</dd></div><div><dt>Formats</dt><dd>9:16 · 4:5 · 1:1 · raw footage</dd></div><div><dt>Platforms</dt><dd>TikTok · Reels · paid ads</dd></div></dl></div></div></section>
+<section id="niches"><div class="w"><p class="eb">Specialties</p><h2>Where I do my <em>best</em> work</h2></div><ul aria-label="Specialties" class="strip n6" tabindex="0"><li><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/skincare-5.jpg"/><video aria-hidden="true" class="clip" data-src="/work/skincare-5.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Skincare</small><h3>K-beauty &amp; skincare</h3><p>Routines, textures, ingredient explainers and before-and-after stories for toners, serums, sunscreens and masks.</p></li><li><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/jsoop.jpg"/><video aria-hidden="true" class="clip" data-src="/work/jsoop.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Beauty</small><h3>Makeup &amp; haircare</h3><p>Application close-ups, wash-day demos, styling results and swatches that show the product honestly.</p></li><li><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/kbeauty-3-step.jpg"/><video aria-hidden="true" class="clip" data-src="/work/kbeauty-3-step.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Self-care</small><h3>Personal care</h3><p>Body care, fragrance and everyday rituals framed as calm, aspirational moments.</p></li><li><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/start3.jpeg"/></div><small>Lifestyle</small><h3>Fashion &amp; accessories</h3><p>Jewelry, bags and outfit details shot with soft light and macro focus so the craftsmanship shows.</p></li><li><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/ai-visuals.jpg"/><video aria-hidden="true" class="clip" data-src="/work/ai-visuals.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Creative tech</small><h3>AI-assisted content</h3><p>AI voiceovers, generated backdrops and visual concepts blended with real footage for scroll-stopping results.</p></li><li><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/apps-tools.jpg"/><video aria-hidden="true" class="clip" data-src="/work/apps-tools.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Digital</small><h3>Apps &amp; digital products</h3><p>Screen-recorded walkthroughs, feature demos and problem-to-solution stories for apps and tools.</p></li></ul><div class="arrows w"><button aria-label="Previous" type="button">←</button><button aria-label="Next" type="button">→</button></div></section>
+<section id="beyond-beauty"><div class="w"><p class="eb">Lifestyle, collectibles &amp; more</p><h2>Beyond <em>beauty</em></h2><p class="lede">Some of my favorite projects sit outside beauty. I enjoy stepping out of my comfort zone to try, review and promote products I haven't featured before.</p></div><ul aria-label="Beyond beauty" class="strip n3" tabindex="0"><li><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/wig-1.jpg"/><video aria-hidden="true" class="clip" data-src="/work/wig-1.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Hair &amp; style</small><h3>Wig reviews &amp; try-ons</h3><p>Wig reviews and try-ons with a focus on texture, fit and styling.</p></li><li><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/pokemon-1.jpg"/><video aria-hidden="true" class="clip" data-src="/work/pokemon-1.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Collectibles</small><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings, from the packaging to the reveal.</p></li><li><div class="frame said"><small>Jewelry</small><h3>Jewelry photography</h3><p>Aesthetic product photos and close-ups that capture every detail.</p></div></li></ul><div class="arrows w"><button aria-label="Previous" type="button">←</button><button aria-label="Next" type="button">→</button></div></section>
+<section id="work"><div class="w"><div class="open"><div><p class="eb">Open to new categories</p><h3>Got a product outside my usual niches?</h3><p>Home, food, wellness, pets, gadgets or something else entirely: I'm happy to try it, get to know it, and find an honest, creative way to show it to your audience.</p></div><a class="b line" href="#contact">Pitch me your product</a></div><p class="eb">Selected work</p><h2>Campaigns &amp; <em>content</em></h2><p class="lede">A selection of brand and product videos across beauty, lifestyle and tech. Filter by category.</p><div aria-label="Filter work" class="filters work-filters" role="group"><button aria-pressed="true" data-f="all" id="f-all" type="button">All</button><button aria-pressed="false" data-f="beauty" id="f-beauty" type="button">Beauty &amp; hair</button><button aria-pressed="false" data-f="life" id="f-life" type="button">Lifestyle</button><button aria-pressed="false" data-f="tech" id="f-tech" type="button">AI &amp; tech</button><button aria-pressed="false" data-f="beyond" id="f-beyond" type="button">Beyond beauty</button></div></div><div aria-label="Videos" class="car" tabindex="0">
+<article class="work-card" data-c="beauty"><a aria-label="Jsoop, Haircare demo. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DdRR7c0sdIy/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/jsoop.jpg"/><video aria-hidden="true" class="clip" data-src="/work/jsoop.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="tag">Brand work</span><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Jsoop</b><span class="fmt">Haircare demo</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Savital, Haircare routine. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DUOhDr1AI8x/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/savital.jpg"/><video aria-hidden="true" class="clip" data-src="/work/savital.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="tag">Brand work</span><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Savital</b><span class="fmt">Haircare routine</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="K-beauty, 3-step skincare routine. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DdhkKAAg2oq/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/kbeauty-3-step.jpg"/><video aria-hidden="true" class="clip" data-src="/work/kbeauty-3-step.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">K-beauty</b><span class="fmt">3-step skincare routine</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Makeup, Makeup look. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DWm5kIxgGEM/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/makeup-1.jpg"/><video aria-hidden="true" class="clip" data-src="/work/makeup-1.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Makeup</b><span class="fmt">Makeup look</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Nail polish, Nails · swatch. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DR2mElDD_Z3/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/nail-polish.jpg"/><video aria-hidden="true" class="clip" data-src="/work/nail-polish.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Nail polish</b><span class="fmt">Nails · swatch</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Skincare, Skincare content. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DdUiCYIAXql/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/skincare-1.jpg"/><video aria-hidden="true" class="clip" data-src="/work/skincare-1.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Skincare</b><span class="fmt">Skincare content</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Skincare, Skincare content. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/Ddw2UPyA2aJ/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/lotus.jpg"/><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Skincare</b><span class="fmt">Skincare content</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Skincare, Skincare content. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DeNK5fJg-8i/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/skincare-3.jpg"/><video aria-hidden="true" class="clip" data-src="/work/skincare-3.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Skincare</b><span class="fmt">Skincare content</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Skincare, Skincare content. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DezoiZaNyIS/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/skincare-4.jpg"/><video aria-hidden="true" class="clip" data-src="/work/skincare-4.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Skincare</b><span class="fmt">Skincare content</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Skincare, Skincare content. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/De2Y1UWAPDi/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/skincare-5.jpg"/><video aria-hidden="true" class="clip" data-src="/work/skincare-5.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Skincare</b><span class="fmt">Skincare content</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Skincare, Skincare content. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DWZN3grALKA/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/skincare-6.jpg"/><video aria-hidden="true" class="clip" data-src="/work/skincare-6.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Skincare</b><span class="fmt">Skincare content</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Skincare, Skincare content. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DZlUpgSg1i_/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/skincare-7.jpg"/><video aria-hidden="true" class="clip" data-src="/work/skincare-7.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Skincare</b><span class="fmt">Skincare content</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Skincare, Skincare content. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/Db6jxGggUT4/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/skincare-8.jpg"/><video aria-hidden="true" class="clip" data-src="/work/skincare-8.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Skincare</b><span class="fmt">Skincare content</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Makeup, Makeup look. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DZilVfTPzxM/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/makeup-2.jpg"/><video aria-hidden="true" class="clip" data-src="/work/makeup-2.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Makeup</b><span class="fmt">Makeup look</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Makeup, Makeup look. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DZilb8zvEbK/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/makeup-3.jpg"/><video aria-hidden="true" class="clip" data-src="/work/makeup-3.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Makeup</b><span class="fmt">Makeup look</span></a></article>
+<article class="work-card" data-c="beauty"><a aria-label="Wigs, Review &amp; try-on. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DMQtQ13OX3G/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/wig-1.jpg"/><video aria-hidden="true" class="clip" data-src="/work/wig-1.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Wigs</b><span class="fmt">Review &amp; try-on</span></a></article>
+<article class="work-card" data-c="life"><a aria-label="Jewelry, Product post. Watch on Instagram" class="work-link" href="https://www.instagram.com/p/Dehm2AWFM3d/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/lotus.jpg"/><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Jewelry</b><span class="fmt">Product post</span></a></article>
+<article class="work-card" data-c="tech"><a aria-label="AI-assisted visuals, AI concept video. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DdSTKc5AB1T/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/ai-visuals.jpg"/><video aria-hidden="true" class="clip" data-src="/work/ai-visuals.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">AI-assisted visuals</b><span class="fmt">AI concept video</span></a></article>
+<article class="work-card" data-c="tech"><a aria-label="Apps &amp; tools, App walkthrough. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DecRYiQAN86/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/apps-tools.jpg"/><video aria-hidden="true" class="clip" data-src="/work/apps-tools.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Apps &amp; tools</b><span class="fmt">App walkthrough</span></a></article>
+<article class="work-card" data-c="tech"><a aria-label="Devices, Device demo. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/Dcbf1IUAwZt/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/devices.jpg"/><video aria-hidden="true" class="clip" data-src="/work/devices.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Devices</b><span class="fmt">Device demo</span></a></article>
+<article class="work-card" data-c="beyond"><a aria-label="Pokémon, Card-pack unboxing. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DMIvf4lOOSR/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/pokemon-1.jpg"/><video aria-hidden="true" class="clip" data-src="/work/pokemon-1.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Pokémon</b><span class="fmt">Card-pack unboxing</span></a></article>
+<article class="work-card" data-c="beyond"><a aria-label="Pokémon, Card-pack unboxing. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DM0tGuVO2dW/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/pokemon-2.jpg"/><video aria-hidden="true" class="clip" data-src="/work/pokemon-2.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Pokémon</b><span class="fmt">Card-pack unboxing</span></a></article>
+<article class="work-card" data-c="beyond"><a aria-label="Pokémon, Card-pack unboxing. Watch on Instagram" class="work-link" href="https://www.instagram.com/reel/DNRDh2COKF1/" rel="noopener" target="_blank"><div class="frame"><img alt="" class="poster" decoding="async" loading="lazy" src="/work/pokemon-3.jpg"/><video aria-hidden="true" class="clip" data-src="/work/pokemon-3.mp4" loop="" muted="" playsinline="" preload="none"></video><span class="ig ig-tag">Watch on Instagram</span></div><b class="brand">Pokémon</b><span class="fmt">Card-pack unboxing</span></a></article>
+</div><div class="arrows mid"><button aria-label="Previous video" type="button">←</button><span aria-live="polite" id="count"></span><button aria-label="Next video" type="button">→</button></div></section>
+<section id="services"><div class="w"><p class="eb">Services</p><h2>What I <em>create</em> for brands</h2><p class="lede">Every video is built around one clear message and a strong first three seconds.</p><ul class="svc"><li><h3>Unboxings</h3><p>First impressions and packaging details that build anticipation.</p></li><li><h3>Tutorials &amp; routines</h3><p>Step-by-step videos that show exactly how to use the product.</p></li><li><h3>Reviews &amp; testimonials</h3><p>Honest, conversational talking-head content that earns trust.</p></li><li><h3>Product demonstrations</h3><p>Textures, results and before-and-afters shot up close.</p></li><li><h3>Storytelling</h3><p>Problem-to-solution narratives and day-in-the-life moments.</p></li><li><h3>AI-assisted visuals</h3><p>Generated scenes and concepts blended with real product footage.</p></li><li><h3>Hook &amp; CTA variations</h3><p>Alternate openings and endings for paid-ad testing.</p></li><li><h3>Product photography</h3><p>Clean, aesthetic stills for listings, ads and social posts.</p></li><li><h3>Jewelry photography</h3><p>Aesthetic product photos and close-ups that highlight craftsmanship and detail.</p></li><li><h3>Wig reviews &amp; try-ons</h3><p>Reviews, try-ons and styling shots that show texture and fit.</p></li><li><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings that capture the anticipation and reveal.</p></li></ul><ul class="voice"><li><small>Option 1</small><h3>My own voice</h3><p>On-camera or voiceover in Spanish or English, natural and conversational.</p></li><li><small>Option 2</small><h3>AI voiceover</h3><p>Polished narration for product-focused edits, chosen to sound warm and human.</p></li><li><small>Option 3</small><h3>Captions only</h3><p>Faceless, text-led edits with on-screen captions and music.</p></li></ul></div></section>
+<section id="process"><div class="w"><p class="eb">How we work together</p><h2>From brief to <em>delivery</em></h2><ol class="flow"><li><b>1</b><h3>Brief</h3><p>You share the product, goals, key messages and any do's and don'ts.</p></li><li><b>2</b><h3>Concept</h3><p>I send hooks, a short script outline and the visual direction for approval.</p></li><li><b>3</b><h3>Create</h3><p>I film, edit, caption and add voiceover or AI visuals as agreed.</p></li><li><b>4</b><h3>Deliver</h3><p>Final files in your formats, with a round of revisions included.</p></li></ol></div></section>
+<section id="packages"><div class="w"><p class="eb">Collaborations &amp; rates</p><h2>Ways to <em>collaborate</em></h2><p class="lede">Every brand is different, so every collaboration is flexible. The rates below are starting points in USD, and I'll send a tailored quote once I understand your goals. I especially love building genuine, ongoing relationships with the brands I create for.</p><div class="rates"><article class="pkg"><p class="eb">Campaign content</p><h3>Paid Partnerships</h3><p class="line">UGC content created around your campaign goals</p><p class="price"><small>Starting at</small><b>$150</b><small>USD per video</small></p><p class="say">“Creative, relatable content tailored to your brand, audience, and campaign objectives.”</p><ul><li>15–60 second edited UGC videos</li><li>Product demonstrations, tutorials, unboxings and reviews</li><li>Talking-to-camera videos or voiceovers</li><li>Captions and editing</li><li>Own voice or AI voiceover when appropriate</li><li>One round of revisions</li></ul><p class="extra"><b>Campaign bundles</b> starting at <b>$400 USD</b></p><p class="note">Final quotes depend on the number of deliverables, video complexity, hooks, photos, revisions, timeline and intended usage. Paid advertising rights, raw footage, posting on my accounts and whitelisting aren't included in the base price unless agreed in writing.</p><a class="b btn" data-topic="a paid partnership (campaign quote)" href="#contact">Request a Campaign Quote</a></article><article class="pkg"><p class="eb">Ongoing collaboration</p><h3>Long-Term Partnerships</h3><p class="line">Consistent creative support for growing brands</p><p class="price"><small>Monthly partnerships starting at</small><b>$650</b><small>USD per month</small></p><p class="say">“I love building ongoing creative relationships with brands, creating consistent content, and developing ideas that evolve with each campaign.”</p><ul><li>Recurring monthly UGC content</li><li>Product launches and seasonal campaigns</li><li>Ongoing product storytelling</li><li>Creative concept development</li><li>Consistent visual style</li><li>Deliverables tailored to your content calendar</li></ul><p class="extra">Example starting package: <b>4 standard videos per month</b>, with the final scope agreed together.</p><p class="note">Additional deliverables, paid usage, whitelisting, exclusivity and raw footage may cost extra.</p><a class="b btn" data-topic="a long-term partnership" href="#contact">Explore a Long-Term Partnership</a></article></div><div class="add"><p><b>Additional services</b>, quoted separately based on scope and usage:</p><ul class="chips"><li>Paid advertising usage rights</li><li>TikTok Spark Ads &amp; whitelisting</li><li>Raw footage</li><li>Additional hook variations</li><li>Product photography</li><li>Rush delivery</li><li>English &amp; Spanish versions</li><li>AI-assisted visual concepts</li></ul><p class="fine">Usage rights are licensed for an agreed platform and period, never unlimited by default. Gifted products are a separate, case-by-case arrangement: they aren't paid work and don't guarantee content or posting unless agreed in writing.</p></div></div></section>
+<section id="why"><div class="w"><p class="eb">Why work with me</p><h2>Authentic, <em>with</em> an edge</h2><ul class="why"><li><h3>Natural on camera</h3><p>Relatable delivery that reads as a real recommendation, not a script.</p></li><li><h3>Creative technology</h3><p>A CS background means I use AI tools well and know when not to.</p></li><li><h3>US &amp; Colombia</h3><p>Based in both countries, creating Spanish and English content for US and Latin American audiences.</p></li><li><h3>Brief-first</h3><p>Clear communication, on-time delivery and respect for your brand guidelines.</p></li></ul></div></section>
+<section id="socials"><div class="w"><p class="eb">Socials</p><h2>Find me <em>online</em></h2><p class="lede">See more of my content, day to day, and the products I recommend.</p><div class="soc"><a class="social" href="https://www.instagram.com/marianalozanox/" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ig"></use></svg><b>Instagram</b><span>@marianalozanox</span><span>Reels, reviews and routines.</span></a><a class="social" href="https://www.tiktok.com/@nefaitari" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tt"></use></svg><b>TikTok</b><span>@nefaitari</span><span>Short-form videos and trends.</span></a><a class="social" href="https://a.co/d/0dWYD6FR" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-amz"></use></svg><b>Amazon Storefront</b><span>Shop my favorites</span><span>Products I use and recommend.</span></a></div><div class="ambs"><div><h3>Ambassador links</h3><p>Brands I represent as an ambassador. I may earn rewards when you shop or sign up through these links.</p></div><div class="rows"><a class="amb" href="https://medicube-pro.com/invite/3wMywyBJ" rel="noopener sponsored" target="_blank"><b>Medicube Pro</b><span>Invite link ↗</span></a><a class="amb" href="https://community.morphe.com/s/mariana.lozano" rel="noopener sponsored" target="_blank"><b>Morphe Brushes</b><span>My Morphe page ↗</span></a><a class="amb" href="https://community.maccosmetics.com/s/mariana.lozano" rel="noopener sponsored" target="_blank"><b>MAC Cosmetics</b><span>My MAC page ↗</span></a><a class="amb" href="https://ystyle.co/xVzDe" rel="noopener sponsored" target="_blank"><b>YesStyle</b><span>Shop with my link ↗</span></a><a class="amb" href="https://friends.charlottetilbury.com/a/nefaitari" rel="noopener sponsored" target="_blank"><b>Charlotte Tilbury</b><span>Shop with my link ↗</span></a></div></div></div></section>
+<section id="contact"><div class="w two"><div><p class="eb">Let's create</p><h2>Have a product to <em>launch?</em></h2><p class="lede">I'm open to UGC briefs, agency rosters and long-term brand partnerships. Send me a note and I'll reply with ideas and a tailored quote.</p><div class="mail"><p class="eb">Email</p><p class="addr" id="addr">marilozanoron@gmail.com</p><p class="acts"><button class="b" id="copy" type="button">Copy email</button><a class="b line" href="mailto:marilozanoron@gmail.com?subject=UGC%20collaboration" id="mailto">Open email app</a></p><p aria-live="polite" class="toast" id="toast" role="status"></p></div></div>
+<form class="contact-form" id="contact-form" novalidate="">
+<p class="eb">Send a message</p>
+<div class="field"><label for="cf-name">Name</label><input autocomplete="name" id="cf-name" name="name" required=""/></div>
+<div class="field"><label for="cf-email">Email</label><input autocomplete="email" id="cf-email" name="email" required="" type="email"/></div>
+<div class="field"><label for="cf-brand">Brand or company <span>(optional)</span></label><input autocomplete="organization" id="cf-brand" name="brand"/></div>
+<div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Brand and product, type of content, usage (organic or paid) and timeline" required="" rows="5"></textarea></div>
+<input aria-hidden="true" autocomplete="off" class="hp" name="_honey" tabindex="-1" type="text"/>
+<button class="b" type="submit">Send message</button>
+<p aria-live="polite" class="toast form-status" id="form-status" role="status"></p>
+</form></div></section>
+</div></main>
+<footer><span>© 2026 Mariana Lozano · UGC Creator</span><span>Beauty · Lifestyle · Creative Tech</span></footer>

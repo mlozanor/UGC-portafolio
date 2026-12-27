@@ -57,16 +57,16 @@ describe("Portfolio rules", () => {
       expect(link?.getAttribute("target")).toBe("_blank");
       expect(card.querySelector(".ig-tag")?.textContent).toMatch(/^Watch on (Instagram|Amazon)$/);
       expect(card.querySelector(".obj")).toBeNull();
-      const href = link?.getAttribute("href") ?? "";
       const video = card.querySelector("video.clip");
       if (video) {
         for (const attr of ["muted", "loop", "playsinline"]) expect(video.hasAttribute(attr)).toBe(true);
         expect(video.getAttribute("preload")).toBe("none");
         expect(existsSync(`public${video.getAttribute("data-src")}`)).toBe(true);
         expect(existsSync(`public${card.querySelector("img.poster")?.getAttribute("src")}`)).toBe(true);
-      } else if (href.includes("instagram.com")) {
-        expect(card.querySelector(".screen iframe.embed")?.getAttribute("src")).toBe(`${href}embed/`);
-      } else expect(card.querySelector(".screen img.poster")).not.toBeNull();
+      } else {
+        // the two posts without a clip show a still
+        expect(existsSync(`public${card.querySelector("img.poster")?.getAttribute("src")}`)).toBe(true);
+      }
     }
     expect(document.querySelectorAll(".work-card video.clip").length).toBe(21);
   });
@@ -99,11 +99,10 @@ describe("Portfolio rules", () => {
     for (const a of links) expect(a.getAttribute("target")).toBe("_blank");
   });
 
-  it("uses Mariana's photos in the hero and about sections", () => {
-    const hero = [...document.querySelectorAll(".reel-stack img")].map((img) => img.getAttribute("src"));
-    expect(hero).toEqual(["/work/start1.jpeg", "/work/start3.jpeg", "/work/start2.jpeg"]);
-    expect(document.querySelector(".about-photo img")?.getAttribute("src")).toBe("/work/start3.jpeg");
-    for (const src of [...hero, "/work/start3.jpeg"]) expect(existsSync(`public${src}`)).toBe(true);
+  it("shows Mariana's three photos in About me", () => {
+    const photos = [...document.querySelectorAll("#about .fan img")].map((img) => img.getAttribute("src"));
+    expect([...photos].sort()).toEqual(["/work/start1.jpeg", "/work/start2.jpeg", "/work/start3.jpeg"]);
+    for (const src of photos) expect(existsSync(`public${src}`)).toBe(true);
   });
 
   it("offers Gmail and Outlook drafts when the email button is clicked", () => {
