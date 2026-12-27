@@ -10,6 +10,18 @@
   function button(cls,text,label){var b=el('button',cls,text);b.type='button';if(label)b.setAttribute('aria-label',label);return b}
   document.documentElement.classList.add('js-sections');
 
+  // ---- Clips that play only while they are on screen ----
+  function play(v){if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p)p.catch(function(){})}
+  var watch=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play(e.target);else if(!e.target.paused)e.target.pause()})},{threshold:.2});
+  function film(name){
+    var v=el('video');v.dataset.src='/work/'+name+'.mp4';v.muted=v.loop=v.playsInline=true;v.preload='none';v.setAttribute('aria-hidden','true');
+    v.addEventListener('playing',function(){v.classList.add('on')});return v;
+  }
+  function clip(name,moving){
+    var b=el('div','clip-box'),im=el('img');im.src='/work/'+name+'.jpg';im.alt='';im.loading='lazy';b.append(im);
+    if(moving&&!still){var v=film(name);b.append(v);watch.observe(v)}return b;
+  }
+
   // ---- Start a message for the visitor, without touching anything they wrote themselves ----
   var drafted='';
   function compose(text){
@@ -217,8 +229,8 @@
   // ---- Her: she pops up once per section with a tip and a way to the next one ----
   (function(){
     if(still)return;
-    var stops=[['showreel','Popcorn ready? Press the projector.'],['brands','Brands I\u2019ve created for. Drag them around!'],['about','That\u2019s the real me. Swipe through my photos.'],
-      ['niches','Keep scrolling, every specialty has its own scene.'],['work','Now the fun part, my work! Give it a spin.'],['services','Tap a card to turn it over.'],['packages','Build your package here and send it to me.'],['contact']];
+    var stops=[['showreel','All of these are mine! Tap one to watch it.'],['brands','Brands I\u2019ve created for. Drag them around!'],['about','That\u2019s the real me. Swipe through my photos.'],
+      ['niches','Keep scrolling, every specialty has its own scene.'],['work','Now the fun part, my work! Give it a spin.'],['services','Tap a service to see it in action.'],['packages','Build your package here and send it to me.'],['contact']];
     var names={brands:'Brands',about:'About me',niches:'Specialties',work:'My work',services:'Services',packages:'Rates',contact:'Contact'};
     var g=el('aside','guide'),c=el('canvas','peek'),b=el('div','guide-bubble'),text=el('p'),next=button('guide-next',''),shut=button('guide-x','\u00d7','Hide the guide');
     g.setAttribute('aria-label','Guide');g.inert=true;c.width=460;c.height=380;c.setAttribute('aria-hidden','true');
@@ -295,6 +307,10 @@
       resume=$$('video').filter(function(v){return !v.paused&&!box.contains(v)});resume.forEach(function(v){v.pause()});
       document.documentElement.classList.add('lb-open');box.showModal();go(set.indexOf(card),true);
     }
+    document.addEventListener('clip',function(e){
+      var c=cards.filter(function(c){return $('.clip',c)&&$('.clip',c).dataset.src==='/work/'+e.detail+'.mp4'})[0];if(!c)return;
+      if(c.hidden)$('#f-all').click();open(c);
+    });
     box.addEventListener('close',function(){
       document.documentElement.classList.remove('lb-open');track.textContent='';now=-1;
       resume.forEach(function(v){var p=v.play();if(p)p.catch(function(){})});
@@ -312,30 +328,99 @@
     });
   })();
 
-  // ---- Services: cards turn over; the clip on the front plays while the card is on screen ----
+  // ---- Beyond beauty: clips behind the tiles ----
+  $$('#beyond-beauty .niche').forEach(function(n){
+    var words=el('div','tile-text');words.append.apply(words,[].slice.call(n.childNodes));
+    if(n.dataset.clip){n.append(clip(n.dataset.clip,true));n.classList.add('filmed')}n.append(words);
+  });
+
+  // ---- Services: a list of huge titles; the phone beside it plays an example of the open one ----
   (function(){
-    var svcs=$$('.svc');
-    svcs.forEach(function(s){
-      var inner=el('div','svc-in'),front=el('div','svc-front'),rear=el('div','svc-back'),title=$('h3',s),name=title.textContent,clip=s.dataset.clip;
-      if(clip){
-        var im=el('img'),v=el('video');im.src='/work/'+clip+'.jpg';im.alt='';im.loading='lazy';
-        v.dataset.src='/work/'+clip+'.mp4';v.muted=v.loop=v.playsInline=true;v.preload='none';v.setAttribute('aria-hidden','true');front.append(im,v);
-      }else s.classList.add('plain');
-      var ask=button('svc-ask','Ask me about this'),b=button('svc-turn','+','About '+name);b.setAttribute('aria-expanded','false');
-      ask.addEventListener('click',function(e){e.stopPropagation();compose("Hi Mariana, I'm interested in: "+name+'. ')});
-      front.append($('.ic',s),title);rear.append($('p',s),ask);inner.append(front,rear);s.append(inner,b);
-      s.addEventListener('click',function(){
-        var on=!s.classList.contains('turned');
-        svcs.forEach(function(x){if(x!==s&&x.classList.contains('turned')){x.classList.remove('turned');$('.svc-turn',x).setAttribute('aria-expanded','false')}});
-        s.classList.toggle('turned',on);b.setAttribute('aria-expanded',on?'true':'false');
-      });
+    var rows=$$('.svc'),box=$('.services'),wide=window.matchMedia?matchMedia('(min-width:861px)'):{matches:true};if(!rows.length)return;
+    var list=el('div','svc-list'),side=el('div','svc-side'),shot=el('div','svc-shot'),open=-1,seen=-1,tints=['#DBD0F3','#F5D5DB','#D3E5DA','#CBDAF6','#F3E3C3'];
+    side.append(shot);
+    rows.forEach(function(r,i){
+      var h=$('h3',r),name=h.textContent,b=button('svc-name',name),body=el('div','svc-body'),inner=el('div'),ask=button('btn btn-solid','Ask me about this');
+      b.setAttribute('aria-expanded','false');body.id='svc-'+i;b.setAttribute('aria-controls',body.id);
+      h.textContent='';h.append(b);inner.append($('p',r),ask);body.append(inner);r.dataset.letter=$('.ic',r).textContent;$('.ic',r).remove();r.append(body);list.append(r);
+      b.addEventListener('click',function(){turn(i)});
+      r.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&wide.matches)film(i)});
+      ask.addEventListener('click',function(){compose("Hi Mariana, I'm interested in: "+name+'. ')});
+    });
+    list.addEventListener('pointerleave',function(){if(wide.matches)film(open)});
+    box.append(list,side);
+    function film(i){
+      if(i===seen||i<0)return;seen=i;var r=rows[i],old=shot.lastElementChild,now=r.dataset.clip?clip(r.dataset.clip,true):el('div','svc-letter',r.dataset.letter);
+      shot.append(now);
+      if(!still&&now.animate&&old)now.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0)'}],{duration:420,easing:'cubic-bezier(.3,.8,.2,1)'});
+      if(old)setTimeout(function(){old.remove()},still?0:430);
+      $('#services').style.setProperty('--tint',tints[i%tints.length]);
+    }
+    function turn(i){
+      if(i===open&&!wide.matches){i=-1}
+      open=i;rows.forEach(function(r,j){r.classList.toggle('open',j===i);$('.svc-name',r).setAttribute('aria-expanded',j===i?'true':'false');$('.svc-body',r).inert=j!==i});
+      seat();film(i);
+    }
+    // on phones the clip sits inside the open row
+    function seat(){if(wide.matches)side.append(shot);else if(open>-1)$('.svc-body>div',rows[open]).prepend(shot)}
+    if(wide.addEventListener)wide.addEventListener('change',seat);
+    turn(0);
+  })();
+
+  // ---- How we work: the four steps move sideways while you scroll, and each picture draws itself ----
+  (function(){
+    var sec=$('#process'),steps=$('.steps',sec);
+    var art=[
+      '<ul class="a-brief"><li>Product</li><li>Goals</li><li>Key messages</li><li>Do\u2019s and don\u2019ts</li></ul>',
+      '<div class="a-board"><i><b>Hook</b></i><i><b>Script</b></i><i><b>Look</b></i></div>',
+      '<div class="a-film"><img src="/work/makeup-2.jpg" alt="" loading="lazy"><span>Rec</span></div>',
+      '<div class="a-files"><img src="/work/makeup-2.jpg" alt="" loading="lazy"><img src="/work/makeup-2.jpg" alt="" loading="lazy"><img src="/work/makeup-2.jpg" alt="" loading="lazy"><b>9:16</b><b>4:5</b><b>1:1</b></div>'];
+    var list=$$('.step',steps);
+    list.forEach(function(s,i){var a=el('div','step-art');a.setAttribute('aria-hidden','true');a.innerHTML=art[i];s.append(a)});
+    if(still)return;
+    var run=el('div','walk'),pin=el('div','walk-pin'),head=$('.sec-head',sec),on=false,busy=false;
+    sec.classList.add('walks');steps.prepend(head);pin.append(steps);run.append(pin);sec.append(run);$('.wrap',sec).remove();
+    function draw(){
+      busy=false;var p=clamp((64-run.getBoundingClientRect().top)/Math.max(1,run.offsetHeight-pin.offsetHeight),0,1),far=steps.scrollWidth-pin.clientWidth,x=p*far;
+      steps.style.transform='translate3d('+(-x).toFixed(1)+'px,0,0)';
+      list.forEach(function(s){s.style.setProperty('--k',clamp((x+pin.clientWidth*.92-s.offsetLeft)/(s.offsetWidth*.82),0,1).toFixed(3))});
+    }
+    function ask(){if(!busy){busy=true;requestAnimationFrame(draw)}}
+    addEventListener('scroll',function(){if(on)ask()},{passive:true});addEventListener('resize',ask);
+    new IntersectionObserver(function(es){on=es[es.length-1].isIntersecting;ask()}).observe(run);draw();
+  })();
+
+  // ---- Showreel: a leaning wall of every clip; its columns drift, follow the scroll and open the viewer ----
+  (function(){
+    var sec=$('#showreel'),wall=$('#wall'),names=$$('.work-card .clip').map(function(v){return v.dataset.src.replace(/^.*\/|\.mp4$/g,'')});if(!wall||!names.length)return;
+    var COLS=7,ROWS=4,cols=[];
+    // spread the clips so neighbours differ
+    var mixed=names.map(function(n,i){return names[i*8%names.length]});
+    for(var c=0;c<COLS;c++){
+      var col=el('div','wall-col');
+      for(var r=0;r<ROWS*3;r++){
+        var n=mixed[(c*ROWS+r%ROWS)%mixed.length],t=el('div','wall-tile'),im=el('img');im.src='/work/'+n+'.jpg';im.alt='';im.loading='lazy';im.draggable=false;t.dataset.name=n;t.append(im);col.append(t);
+      }
+      wall.append(col);cols.push(col);
+    }
+    wall.addEventListener('click',function(e){var t=e.target.closest('.wall-tile');if(t)document.dispatchEvent(new CustomEvent('clip',{detail:t.dataset.name}))});
+    wall.addEventListener('pointerover',function(e){
+      var t=e.target.closest('.wall-tile');if(e.pointerType!=='mouse'||still||!t||$('video',t))return;
+      $$('video.hover',wall).forEach(function(v){v.remove()});var v=film(t.dataset.name);v.className='hover';t.append(v);play(v);
     });
     if(still)return;
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      var v=e.target;
-      if(e.isIntersecting){if(!v.getAttribute('src')){v.muted=true;v.src=v.dataset.src}var p=v.play();if(p)p.catch(function(){})}else if(!v.paused)v.pause();
-    })},{threshold:.3});
-    $$('.svc video').forEach(function(v){v.addEventListener('playing',function(){v.classList.add('on')});io.observe(v)});
+    // a few clips near the middle are always playing
+    [[2,1],[3,2],[4,0],[3,5],[2,5],[4,4]].forEach(function(p){var t=cols[p[0]].children[p[1]],v=film(t.dataset.name);t.append(v);watch.observe(v)});
+    var on=false,time=0,prev=0,mx=0,my=0,tx=0,ty=0;
+    sec.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5}});
+    function tick(now){
+      if(!on)return;var dt=clamp((now-prev)/1000,0,.05);prev=now;time+=dt;mx+=(tx-mx)*dt*4;my+=(ty-my)*dt*4;
+      var y=sec.getBoundingClientRect().top;
+      wall.style.setProperty('--mx',mx.toFixed(3));wall.style.setProperty('--my',my.toFixed(3));
+      cols.forEach(function(c,i){var h=c.scrollHeight/3,d=(time*(16+i%3*5)-y*.42)%h;d=(d+h)%h;c.style.transform='translate3d(0,'+(i%2?d-h:-d).toFixed(1)+'px,0)'});
+      requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(function(es){var v=es[es.length-1].isIntersecting;if(v&&!on){on=true;prev=performance.now();requestAnimationFrame(tick)}else if(!v)on=false}).observe(sec);
   })();
 
   // ---- Rates: build a package. It only uses the starting prices shown on the cards above. ----

@@ -1,4 +1,4 @@
-// Interactive layer: 3D avatar, scroll zoom, word reveal, throwable stickers and projector.
+// Interactive layer: 3D avatar, scroll zoom, word reveal, and throwable stickers.
 // The page is complete without it; the pinned scroll scenes start only when motion is welcome.
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -233,45 +233,6 @@
   var lit=-1,titleLit=-1;
   function light(list,n,prev){if(n===prev)return n;list.forEach(function(w,i){w.classList.toggle('on',i<n)});return n}
 
-  // ---- Projector ----
-  var show=$('#showreel'),names=show.dataset.reel.split(','),reel=player($('#reel-screen'),names,0),beam=$('#beam'),bg=beam.getContext('2d'),flash=$('.flash'),showOn=onScreen(show),dust=[],flick=0;
-  names.forEach(function(n){var c=$('.work-card video[data-src="/work/'+n+'.mp4"]');names[n]=c&&c.closest('.work-card')});
-  function slide(d){
-    var i=reel.next(d),card=names[names[i]];
-    if(card){$('#reel-title').textContent=$('.brand',card).textContent;$('#reel-fmt').textContent=$('.fmt',card).textContent;$('#reel-link').href=$('a',card).href}
-    $('#reel-count').textContent=(i+1)+' / '+names.length;
-    if(!still){flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');flick=performance.now()}
-  }
-  $('#projector').addEventListener('click',function(){slide(1)});
-  $('#projector').addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();slide(e.key==='ArrowRight'?1:-1)}});
-  for(var i=0;i<46;i++)dust.push([Math.random(),Math.random(),Math.random()]);
-  function drawBeam(now){
-    if(!bg)return;
-    var b=show.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),W=Math.round(b.width),H=Math.round(b.height);
-    if(beam.width!==W*d||beam.height!==H*d){beam.width=W*d;beam.height=H*d}
-    bg.setTransform(d,0,0,d,0,0);bg.clearRect(0,0,W,H);
-    var im=$('#projector img').getBoundingClientRect(),sx=im.left-b.left+im.width*LENS[0],sy=im.top-b.top+im.height*LENS[1],lr=im.height*.055;
-    var q=['.tl','.tr','.br','.bl'].map(function(s){var r=$('#reel-screen '+s).getBoundingClientRect();return [r.left-b.left,r.top-b.top]});
-    var p=now-flick<420?.4+.6*Math.random():.93+.07*Math.sin(now/90);
-    var g=bg.createRadialGradient(sx,sy,4,sx,sy,Math.sqrt(Math.pow(q[1][0]-sx,2)+Math.pow(q[1][1]-sy,2)));
-    g.addColorStop(0,'rgba(226,236,255,'+.62*p+')');g.addColorStop(.35,'rgba(190,208,250,'+.24*p+')');g.addColorStop(1,'rgba(160,186,242,'+.10*p+')');
-    // silhouette of the light: hull of the lens and the screen corners
-    var pts=hull([[sx,sy-lr],[sx,sy+lr]].concat(q));
-    bg.save();bg.beginPath();pts.forEach(function(t,i){bg[i?'lineTo':'moveTo'](t[0],t[1])});bg.closePath();bg.fillStyle=g;bg.fill();bg.clip();
-    if(!still)dust.forEach(function(s){
-      var t=(s[0]+now*.000018*(1+s[2]))%1,cx=(q[0][0]+q[1][0])/2,top=q[0][1],bot=q[3][1],y=sy+(top+(bot-top)*s[1]-sy)*t,x=sx+(cx-sx)*t;
-      bg.fillStyle='rgba(255,255,255,'+(.15+.5*s[2])*Math.sin(t*Math.PI)+')';bg.beginPath();bg.arc(x+8*Math.sin(now/1600+s[1]*9),y,.6+1.1*s[2],0,7);bg.fill();
-    });
-    bg.restore();
-  }
-  function hull(p){
-    p=p.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
-    var x=function(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])};
-    function half(l){var h=[];l.forEach(function(q){while(h.length>1&&x(h[h.length-2],h[h.length-1],q)<=0)h.pop();h.push(q)});h.pop();return h}
-    return half(p).concat(half(p.reverse()));
-  }
-  var LENS=[.965,.597];
-
   // ---- Work cards lean toward the cursor ----
   if(fine&&!still)$$('.work-card').forEach(function(c){
     var ph=$('.phone',c);
@@ -306,14 +267,12 @@
       drop(ip>.80);if(!dropped&&!stk.some(function(s){return s.held}))homes();physics(dt);
     }
     if(contactOn.on&&title.length){var r=title[0].getBoundingClientRect();titleLit=Math.max(titleLit,light(title,Math.max(titleLit,Math.ceil(clamp((window.innerHeight*.85-r.top)/(window.innerHeight*.4),0,1)*title.length)),titleLit))}
-    if(showOn.on)drawBeam(now);
     prev=now;requestAnimationFrame(frame);
   }
   if(still){
-    // Calm version: no loop, just the still portrait, a steady beam and tap-to-change clips.
+    // Calm version: no loop, just the still portrait and tap-to-change clips.
     drawHead(0,true);portrait.addEventListener('load',function(){drawHead(0,false)});
     peeks.forEach(function(p){new IntersectionObserver(function(){setTimeout(function(){p.key='';drawHead(0,false)},60)}).observe(p.c)});
-    new IntersectionObserver(function(){drawBeam(0)}).observe(show);window.addEventListener('resize',function(){drawBeam(0)});
     return;
   }
   measure();window.addEventListener('resize',function(){measure();stk.forEach(function(s){s.free=false});dropped=false;hint.classList.remove('on')});

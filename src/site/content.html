@@ -68,25 +68,13 @@
   </div>
 </section>
 
-<section class="showreel" id="showreel" aria-labelledby="reel-title" data-reel="jsoop,savital,kbeauty-3-step,makeup-3,ai-visuals,pokemon-1">
-  <div class="wrap">
-    <div class="reel-info">
-      <p class="eyebrow"><span>Now showing</span> <span id="reel-count">1 / 6</span></p>
-      <h2 id="reel-title">Jsoop</h2>
-      <p class="reel-fmt" id="reel-fmt">Haircare demo</p>
-      <div class="actions">
-        <a class="btn btn-ghost" id="reel-link" href="https://www.instagram.com/reel/DdRR7c0sdIy/" target="_blank" rel="noopener">Watch on Instagram</a>
-        <a class="btn btn-ghost" href="#work">See all my work</a>
-      </div>
-    </div>
-    <button type="button" class="projector" id="projector" aria-label="Project the next video"><img src="/avatar/projector.webp" alt="" width="578" height="501" loading="lazy"><span class="projector-hint">Click for the next one</span></button>
-    <div class="reel-screen" id="reel-screen">
-      <img class="shot" src="/work/jsoop.jpg" alt="" loading="lazy">
-      <video class="shot" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="flash"></span><i class="tl"></i><i class="tr"></i><i class="br"></i><i class="bl"></i>
-    </div>
+<section class="showreel" id="showreel" aria-labelledby="reel-title">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="wall-copy">
+    <h2 id="reel-title">Made to <em>stop</em> the scroll</h2>
+    <p>Tap any video to watch it.</p>
+    <a class="btn btn-solid" href="#work">See my work</a>
   </div>
-  <canvas class="beam" id="beam" aria-hidden="true"></canvas>
 </section>
 
 <div class="marquee" aria-hidden="true">
@@ -99,7 +87,7 @@
 <section class="brands" id="brands" aria-labelledby="brands-h">
   <div class="wrap">
     <div class="head">
-      <h2 id="brands-h" style="font-size:clamp(1.8rem,3.6vw,2.6rem)">Brands I've <em>created</em> for</h2>
+      <h2 id="brands-h">Brands I've <em>created</em> for</h2>
       <p class="eyebrow">Beauty · Skincare · Makeup · Haircare · Nails</p>
     </div>
     <div class="brand-group">
@@ -187,7 +175,7 @@
   </div>
 </section>
 
-<section id="beyond-beauty" class="band">
+<section id="beyond-beauty" class="tint" style="--tint:#F3E3C3">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Lifestyle, collectibles &amp; more</p>
@@ -196,8 +184,8 @@
     </div>
     <div class="niches">
       <div class="niche"><span class="k">Jewelry</span><h3>Jewelry photography</h3><p>Aesthetic product photos and close-ups that capture every detail.</p></div>
-      <div class="niche"><span class="k">Hair &amp; style</span><h3>Wig reviews &amp; try-ons</h3><p>Wig reviews and try-ons with a focus on texture, fit and styling.</p></div>
-      <div class="niche"><span class="k">Collectibles</span><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings, from the packaging to the reveal.</p></div>
+      <div class="niche" data-clip="wig-1"><span class="k">Hair &amp; style</span><h3>Wig reviews &amp; try-ons</h3><p>Wig reviews and try-ons with a focus on texture, fit and styling.</p></div>
+      <div class="niche" data-clip="pokemon-3"><span class="k">Collectibles</span><h3>Pokémon unboxings</h3><p>Collectible and card-pack openings, from the packaging to the reveal.</p></div>
     </div>
     <div class="open-to">
       <div>
@@ -369,7 +357,7 @@
   </div>
 </section>
 
-<section class="band" id="services">
+<section class="tint" id="services" style="--tint:#DBD0F3">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Services</p>
@@ -413,7 +401,7 @@
   </div>
 </section>
 
-<section class="band" id="packages">
+<section class="tint" id="packages" style="--tint:#F5F7FB">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Collaborations &amp; rates</p>
@@ -493,22 +481,22 @@
   </div>
 </section>
 
-<section id="why">
+<section class="tint" id="why" style="--tint:#D3E5DA">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Why work with me</p>
       <h2>Authentic, <em>with</em> an edge</h2>
     </div>
     <div class="why">
-      <div><h3>Natural on camera</h3><p>Relatable delivery that reads as a real recommendation, not a script.</p></div>
-      <div><h3>Creative technology</h3><p>A CS background means I use AI tools well and know when not to.</p></div>
-      <div><h3>US &amp; Colombia</h3><p>Based in both countries, creating Spanish and English content for US and Latin American audiences.</p></div>
-      <div><h3>Brief-first</h3><p>Clear communication, on-time delivery and respect for your brand guidelines.</p></div>
+      <div><img src="/avatar/camera.webp" alt="" loading="lazy"><h3>Natural on camera</h3><p>Relatable delivery that reads as a real recommendation, not a script.</p></div>
+      <div><img src="/avatar/laptop.webp" alt="" loading="lazy"><h3>Creative technology</h3><p>A CS background means I use AI tools well and know when not to.</p></div>
+      <div><span class="art" aria-hidden="true">¡Hola! Hi!</span><h3>US &amp; Colombia</h3><p>Based in both countries, creating Spanish and English content for US and Latin American audiences.</p></div>
+      <div><img src="/avatar/sparkle.webp" alt="" loading="lazy"><h3>Brief-first</h3><p>Clear communication, on-time delivery and respect for your brand guidelines.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="socials">
+<section class="tint" id="socials" style="--tint:#F5F7FB">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Socials</p>
